@@ -1,0 +1,2197 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "EVz4Y-o2V0-V6Ve5XQywKhogy8k",
+  "nextPageToken": "CDIQAA",
+  "regionCode": "IE",
+  "pageInfo": {
+    "totalResults": 1000000,
+    "resultsPerPage": 50
+  },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "etag": "-nnD4A0WBKDmRrNImMt3oDyJoWg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "b7phqDgKtDc"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-05T18:39:05Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "This start location has me praying for Petra - Civ 5 - Iroquois",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/b7phqDgKtDc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/b7phqDgKtDc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/b7phqDgKtDc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/b7phqDgKtDc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/b7phqDgKtDc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-05T18:39:05Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ygSJ1jvQ72VC9HJTNuSiEYLINQU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "6HVu4u9exqo"
+      },
+      "snippet": {
+        "publishedAt": "2024-08-21T17:00:04Z",
+        "channelId": "UCk6eXqwnwcVrgYN0uDJG17Q",
+        "title": "Civ 5 - 5 Easy Tips To Win More Games",
+        "description": "Here's my 5 tips you can use to win more games on any difficulty in Civ 5 Settling your capital Build order Social Policies ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/6HVu4u9exqo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/6HVu4u9exqo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/6HVu4u9exqo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/6HVu4u9exqo/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/6HVu4u9exqo/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PC J Law",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-08-21T17:00:04Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "oeJNDccbfUd54USOJaHl_h-1qPg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "q7VW-rGvfrs"
+      },
+      "snippet": {
+        "publishedAt": "2021-03-18T16:30:06Z",
+        "channelId": "UCiM2-cXu3Bbg5VrJlsK50PA",
+        "title": "Civilization 5 Tutorial - The Basics Guide (Tips 4 New Players) | Food, Production, Gold and Science",
+        "description": "Civilization 5 Tutorial - Citizen, Specialist and City Management Guide: https://www.youtube.com/watch?v=OQTUPGUv5vE In ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/q7VW-rGvfrs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/q7VW-rGvfrs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/q7VW-rGvfrs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/q7VW-rGvfrs/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/q7VW-rGvfrs/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "JumboPixel",
+        "liveBroadcastContent": "none",
+        "publishTime": "2021-03-18T16:30:06Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "VRJamXG1F46Pq4K-7hoQbOuffXk",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "wiSi5rJ1H3E"
+      },
+      "snippet": {
+        "publishedAt": "2024-04-26T21:36:45Z",
+        "channelId": "UCY8oPsWGXfMhc8Ag2Fyq7Bw",
+        "title": "Why Is Civ 5 Still So Popular?",
+        "description": "Civilization 6 vs Civilization 5. How do they compare and why are so many players still playing civ 5 while civ 6 has been out for ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/wiSi5rJ1H3E/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/wiSi5rJ1H3E/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/wiSi5rJ1H3E/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/wiSi5rJ1H3E/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/wiSi5rJ1H3E/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "TheCivLifeR",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-04-26T21:36:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "5rvA38YOKUqqlda6JGEl3G3UDkk",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "P07-eA2YYR4"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-25T22:27:23Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Civ 5 Deity is legitimately Insanely hard",
+        "description": "LekMod: https://www.reddit.com/r/nqmod/comments/j1y36m/current_map_mod_links/",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/P07-eA2YYR4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/P07-eA2YYR4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/P07-eA2YYR4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/P07-eA2YYR4/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/P07-eA2YYR4/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-25T22:27:23Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "O4UVKSWwLlBlZWvB2SKHjgBjixo",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "xypYpI4UiEc"
+      },
+      "snippet": {
+        "publishedAt": "2016-04-11T02:57:53Z",
+        "channelId": "UCiM2-cXu3Bbg5VrJlsK50PA",
+        "title": "Civilization V - Early Game Tips (city founding, cultural policies and more)",
+        "description": "Did you want Civ 6 instead?!: https://www.youtube.com/watch?v=DVB365GHSxk Part #3 (2021) is out now!",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/xypYpI4UiEc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/xypYpI4UiEc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/xypYpI4UiEc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/xypYpI4UiEc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/xypYpI4UiEc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "JumboPixel",
+        "liveBroadcastContent": "none",
+        "publishTime": "2016-04-11T02:57:53Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "JiqcXAsZj4BINmPVCdklQdId1so",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "9MNeOrpYULg"
+      },
+      "snippet": {
+        "publishedAt": "2016-10-10T13:00:00Z",
+        "channelId": "UC-to_wlckb-bFDtQfUZL3Kw",
+        "title": "Civ 5: The Great War",
+        "description": "In this highly educational fake documentary, we take a look at the largest war in alternate history! Starring Ian and Kyle With ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/9MNeOrpYULg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/9MNeOrpYULg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/9MNeOrpYULg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/9MNeOrpYULg/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/9MNeOrpYULg/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Door Monster",
+        "liveBroadcastContent": "none",
+        "publishTime": "2016-10-10T13:00:00Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "HC3RnteuEu7Vzd8BmKh0t_iGZX4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "it9lfy3XIfY"
+      },
+      "snippet": {
+        "publishedAt": "2014-08-30T04:37:07Z",
+        "channelId": "UCZfSphG2WtT6WXG01Y0Xm9A",
+        "title": "Woolf&#39;s Guide to Civilization 5 - China",
+        "description": "This is my guide to the Chinese civilisation led by Wu Zetian for Sid Meier's Civilization 5. I hope this guide is useful and enjoy!",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/it9lfy3XIfY/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/it9lfy3XIfY/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/it9lfy3XIfY/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Cliche Niche",
+        "liveBroadcastContent": "none",
+        "publishTime": "2014-08-30T04:37:07Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "bROgI5MacUEzIgBqsdODBpp0EUw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "kNpYmJlR91A"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-07T08:51:30Z",
+        "channelId": "UCgRLwwBVIdyy0--DIeEakPQ",
+        "title": "Civ 5 vs COD",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/kNpYmJlR91A/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/kNpYmJlR91A/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/kNpYmJlR91A/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/kNpYmJlR91A/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/kNpYmJlR91A/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Boys Gone Wild",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-07T08:51:30Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Anl1JMbB3mKFGMzdiNgd8B7xja0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "iDivkbzCu90"
+      },
+      "snippet": {
+        "publishedAt": "2020-12-27T19:00:12Z",
+        "channelId": "UCRHXUZ0BxbkU2MYZgsuFgkQ",
+        "title": "Breaking Civilization 5 With Culture - Civ 5 is a perfectly balanced game with no EXPLOITS",
+        "description": "Civilization 5 is the fantastic Turn Based Grand Strategy video game where you are tasked with leading your nation to a certain ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/iDivkbzCu90/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/iDivkbzCu90/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/iDivkbzCu90/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/iDivkbzCu90/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          }
+        },
+        "channelTitle": "The Spiffing Brit",
+        "liveBroadcastContent": "none",
+        "publishTime": "2020-12-27T19:00:12Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Cc7_CK8_rL9dGMrXmj_qLbYDKi8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "pVzs6ZP9ho4"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-07T19:00:15Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Going to Alpha Centauri in civ 5 so I can win a space race! - Civ 5 Iroqouis",
+        "description": "LekMod Discord: https://discord.gg/EcwMTjtZu7.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/pVzs6ZP9ho4/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/pVzs6ZP9ho4/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/pVzs6ZP9ho4/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/pVzs6ZP9ho4/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/pVzs6ZP9ho4/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-07T19:00:15Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "lururMRCwJiiRsdG_s4Z4vAUJzk",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "BZfEfKDZsX0"
+      },
+      "snippet": {
+        "publishedAt": "2026-10-31T22:17:45Z",
+        "channelId": "UCG8cQBZrG2-Q76hlAZ-Et9g",
+        "title": "Good Guy Darius - Civ 5 Pocatello Ep.10",
+        "description": "Playing Civilization 5 as Pocatello. Fractal Pangea map. Using Sapiens mod. You can find Sapiens on the Steam Workshop: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/BZfEfKDZsX0/fhddefault.jpg",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "Marbozir",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-10-31T22:17:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "FBq5pYW6DymuAjeStXmVogNxDAw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "kc4kM1cz50g"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-28T21:15:16Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Oh, A Civ 5 One Tile Cursed Start!",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/kc4kM1cz50g/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/kc4kM1cz50g/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/kc4kM1cz50g/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/kc4kM1cz50g/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/kc4kM1cz50g/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-28T21:15:16Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ll2SCGmB0Jm_3dHtY-3QojYifUE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "4ImhujSARwc"
+      },
+      "snippet": {
+        "publishedAt": "2018-01-20T18:00:01Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Civ 5 Vox Populi Egypt Ep. 1 - Let&#39;s Play Civ 5 Egypt Vox Populi Mod",
+        "description": "Get the game on Steam: http://store.steampowered.com/app/8930/Sid_Meiers_Civilization_V/ Playlist: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/4ImhujSARwc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/4ImhujSARwc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/4ImhujSARwc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/4ImhujSARwc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/4ImhujSARwc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2018-01-20T18:00:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "3dsybtbTcvbtjGN9i8rd9AIGMyk",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Z3x3P8gsCFA"
+      },
+      "snippet": {
+        "publishedAt": "2014-10-21T17:22:01Z",
+        "channelId": "UCbx1TZgxfIauUZyPuBzEwZg",
+        "title": "Civilization 5 Tutorial - #1",
+        "description": "Want to watch a full Let's Play? http://youtu.be/l2CoNSay7rs?list=PLs3acGYgI1-vD3wnyMO1Qdumw9pFotlNN Want to see more?",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Z3x3P8gsCFA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Z3x3P8gsCFA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Z3x3P8gsCFA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/Z3x3P8gsCFA/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/Z3x3P8gsCFA/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "quill18",
+        "liveBroadcastContent": "none",
+        "publishTime": "2014-10-21T17:22:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "PLDwdD54CloHXKe2PQFJd30t2WM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "9JS4OuylhOk"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-06T19:32:04Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "I became an Island boy and MAXXED out Exploration - Civ 5 Iroqouis",
+        "description": "LekMod Discord: https://discord.gg/EcwMTjtZu7.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/9JS4OuylhOk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/9JS4OuylhOk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/9JS4OuylhOk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/9JS4OuylhOk/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/9JS4OuylhOk/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-06T19:32:04Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ERbMFOB3SMPg0mBeDESmIAnolw0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "nGYOaOsvNVs"
+      },
+      "snippet": {
+        "publishedAt": "2026-11-02T09:57:39Z",
+        "channelId": "UCWMZ8UwScunBu0ZYRIwPDkw",
+        "title": "NEW Switch 2 Exploit RELEASED! OFFLINE! Works on Latest Firmware?!",
+        "description": "A NEW Nintendo Switch 2 exploit has just been released, and this one uses Civilization VII! Developer Gezine has publicly ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/nGYOaOsvNVs/fhddefault.jpg",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "Better Gaming",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-11-02T09:57:39Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "zsbaQm7nvJyZ1Wo__fkpNlf95eg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "R_lehn4pZy0"
+      },
+      "snippet": {
+        "publishedAt": "2017-11-07T18:00:03Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Civ 5 Vox Populi Sweden Ep. 1 - Let&#39;s Play Civ 5 Sweden Vox Populi Mod",
+        "description": "Hey spuddies! Potatomcwhiskey here and today we're doing a let's play of Civ 5 with the Vox Populi Mod as Sweden! They have ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/R_lehn4pZy0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/R_lehn4pZy0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/R_lehn4pZy0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/R_lehn4pZy0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/R_lehn4pZy0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2017-11-07T18:00:03Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "RjsVryp89oFh4koCTSlfGaBlOE4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "cN2Ysk6WTxI"
+      },
+      "snippet": {
+        "publishedAt": "2023-09-07T20:30:03Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "This start was so AWFUL I HAD to play it - Civ 6 Scotland",
+        "description": "Patreon: https://www.patreon.com/PotatoMcWhiskey ▻ Twitter: https://twitter.com/PotatoMcWhiskey ▻ Discord: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/cN2Ysk6WTxI/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/cN2Ysk6WTxI/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/cN2Ysk6WTxI/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/cN2Ysk6WTxI/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/cN2Ysk6WTxI/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-09-07T20:30:03Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "t55A8NVHAStBmMYfyZeGku40zs4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "mHRsVvlfg5Q"
+      },
+      "snippet": {
+        "publishedAt": "2024-09-10T18:30:42Z",
+        "channelId": "UCk6eXqwnwcVrgYN0uDJG17Q",
+        "title": "Civ 5 - How To Build Big Cities So You Can Beat Deity",
+        "description": "Here's 5 tips to grow your cities on Civ 5 on that help you beat Deity difficulty! My personal Tier List for Wonders based on Deity ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/mHRsVvlfg5Q/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/mHRsVvlfg5Q/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/mHRsVvlfg5Q/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/mHRsVvlfg5Q/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/mHRsVvlfg5Q/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PC J Law",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-09-10T18:30:42Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ey4YIRtGCqz4JBWzNRw5ROER5wI",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "c3ZjzvOnhd8"
+      },
+      "snippet": {
+        "publishedAt": "2015-08-23T20:11:49Z",
+        "channelId": "UCg6mOUwSfsrgrCOMoMuK1MA",
+        "title": "Civ 5 - improved Enhanced User Interface (updated)",
+        "description": "Thanks to Serp from CivFanatics, I've updated my tweak for bc1's Enhanced User Interface mod. The update basically stops my ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/c3ZjzvOnhd8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/c3ZjzvOnhd8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/c3ZjzvOnhd8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "channelTitle": "Dushku",
+        "liveBroadcastContent": "none",
+        "publishTime": "2015-08-23T20:11:49Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "broEAaP5c8saJsvvxaPYeYE_51I",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "CuHoIj-Xuh0"
+      },
+      "snippet": {
+        "publishedAt": "2023-04-14T14:00:15Z",
+        "channelId": "UCNBwxPqzdZeLGv8SPoosjNg",
+        "title": "Friendship Ended With Daltos | Civ 5: The Pope Wars #3 w/ The Spiffing Brit and PotatoMcWhiskey",
+        "description": "Good war Daltos, good war. ▭▭▭▭▭ Check out the guys in the video: Lewis: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/CuHoIj-Xuh0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/CuHoIj-Xuh0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/CuHoIj-Xuh0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/CuHoIj-Xuh0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/CuHoIj-Xuh0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-04-14T14:00:15Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "VqPJmr82nXer3Z1hNf_1xaybY_M",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "4lEfl_OebvQ"
+      },
+      "snippet": {
+        "publishedAt": "2014-02-28T20:08:56Z",
+        "channelId": "UCWj7XnnfbKHGVnZ8iSoETSQ",
+        "title": "Sid Meier&#39;s Civilization V Launch Trailer",
+        "description": "Check out Civilization V in this launch trailer. Civilization V is available in stores now! Visit the website: www.civilization5.com ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/4lEfl_OebvQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/4lEfl_OebvQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/4lEfl_OebvQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/4lEfl_OebvQ/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/4lEfl_OebvQ/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Sid Meier's Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2014-02-28T20:08:56Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "k8YlnIAQrukPGLBnc5H7U3eVKaY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "8DwTpH-tK04"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-14T17:03:52Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Busted Start for a Mega Wide Italy that LOVES specialists - Civ 5 Lekmod",
+        "description": "LekMod: https://www.reddit.com/r/nqmod/comments/j1y36m/current_map_mod_links/",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/8DwTpH-tK04/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/8DwTpH-tK04/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/8DwTpH-tK04/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/8DwTpH-tK04/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/8DwTpH-tK04/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-14T17:03:52Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "x6lw1q38nShCqhrg87xg1IbCWxM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "h-EhnonIn-s"
+      },
+      "snippet": {
+        "publishedAt": "2025-02-18T17:53:07Z",
+        "channelId": "UCRHXUZ0BxbkU2MYZgsuFgkQ",
+        "title": "Can Civilization VII&#39;s AI Survive The Spiffing Brit&#39;s Tactics? - Civ 7 Is Perfectly Balanced #ad",
+        "description": "Civilization 7 is here and the developers decided to give me access for the last few weeks to help them find interesting bugs, ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/h-EhnonIn-s/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/h-EhnonIn-s/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/h-EhnonIn-s/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/h-EhnonIn-s/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/h-EhnonIn-s/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "The Spiffing Brit",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-02-18T17:53:07Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "usiIPHAqLMPecHbyoIWd71EInvU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "9zwwa5gk-Lk"
+      },
+      "snippet": {
+        "publishedAt": "2024-11-04T21:20:31Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "I came, I saw, I got cooked - Civ 5 One Tile Poland",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/9zwwa5gk-Lk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/9zwwa5gk-Lk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/9zwwa5gk-Lk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/9zwwa5gk-Lk/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/9zwwa5gk-Lk/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-11-04T21:20:31Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "rtcnj6g4m3x6l5cgO_dtaGYELBE",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "WQYN2P3E06s"
+      },
+      "snippet": {
+        "publishedAt": "2016-10-20T17:18:04Z",
+        "channelId": "UCLtA9_lHZUPRSJcFKmCxYUA",
+        "title": "Christopher Tin - Sogno di Volare (&quot;The Dream of Flight&quot;) (Civilization VI Main Theme)",
+        "description": "SHEET MUSIC: North America: Boosey & Hawkes (usrental@boosey.com) Rest of World: Boosey & Hawkes ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/WQYN2P3E06s/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/WQYN2P3E06s/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/WQYN2P3E06s/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/WQYN2P3E06s/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/WQYN2P3E06s/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Christopher Tin",
+        "liveBroadcastContent": "none",
+        "publishTime": "2016-10-20T17:18:04Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "-KA494EnF0T06696IVy46rG5aGc",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "ye56Kvw8v80"
+      },
+      "snippet": {
+        "publishedAt": "2023-06-08T16:22:32Z",
+        "channelId": "UCWj7XnnfbKHGVnZ8iSoETSQ",
+        "title": "These Civ leaders were sworn enemies 😳",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/ye56Kvw8v80/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/ye56Kvw8v80/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/ye56Kvw8v80/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/ye56Kvw8v80/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/ye56Kvw8v80/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Sid Meier's Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-06-08T16:22:32Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Yn6vQ2x-ecSN9c6qHOe5VYy5ig0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Cr0Hr9cfYYc"
+      },
+      "snippet": {
+        "publishedAt": "2018-01-15T18:00:01Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Civ 5 Vox Populi America Ep. 1 - Let&#39;s Play Civ 5 America Vox Populi Mod",
+        "description": "Hey spuddies! Potatomcwhiskey here and today we're doing a let's play of Civ 5 with the Vox Populi Mod as America! Get the ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Cr0Hr9cfYYc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Cr0Hr9cfYYc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Cr0Hr9cfYYc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/Cr0Hr9cfYYc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/Cr0Hr9cfYYc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2018-01-15T18:00:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "48mxwiLUmOC6KVu3FA06t6AbaPg",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "PoZsjKaTR5s"
+      },
+      "snippet": {
+        "publishedAt": "2022-12-27T22:41:41Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "We&#39;ve all been there. civ 6",
+        "description": "civ6 #civilization6 #potatomcwhiskey.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/PoZsjKaTR5s/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/PoZsjKaTR5s/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/PoZsjKaTR5s/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/PoZsjKaTR5s/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/PoZsjKaTR5s/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2022-12-27T22:41:41Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "1C-konD5M4wUIO9gHbUbD9AWIss",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "CFjU4Yhpsso"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-10T21:37:45Z",
+        "channelId": "UCGA4sa9A8dvLzUYpW_DqhJQ",
+        "title": "The Most Prolific Cheater in Civ 6 History",
+        "description": "civilization6 #strategy #multiplayer #civ6 #civilization Reminder: Please keep the discussion civil. You can catch me streaming full ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/CFjU4Yhpsso/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/CFjU4Yhpsso/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/CFjU4Yhpsso/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/CFjU4Yhpsso/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/CFjU4Yhpsso/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Herson",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-10T21:37:45Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "VQSlr93lh9K0cIvO5EKfZ8_emwQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "pB8b3BEcfhM"
+      },
+      "snippet": {
+        "publishedAt": "2025-10-11T15:11:43Z",
+        "channelId": "UCvJNJ8HF5BWrErL-RpvqbYQ",
+        "title": "Civilization&#39;s late game problem",
+        "description": "Check out the discord below, if you want to talk about my videos, or you're interested in multiplayer Civ 3: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/pB8b3BEcfhM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/pB8b3BEcfhM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/pB8b3BEcfhM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/pB8b3BEcfhM/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          }
+        },
+        "channelTitle": "Suede",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-10-11T15:11:43Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "wYYibZrU_vcS0bFM2HLqDYZdlo0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "gHUigOSaVkQ"
+      },
+      "snippet": {
+        "publishedAt": "2026-04-14T03:46:21Z",
+        "channelId": "UCvJNJ8HF5BWrErL-RpvqbYQ",
+        "title": "Civ&#39;s Worst Leaders",
+        "description": "Check out the discord below, if you want to talk about my videos, or you're interested in multiplayer Civ 3: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/gHUigOSaVkQ/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/gHUigOSaVkQ/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/gHUigOSaVkQ/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/gHUigOSaVkQ/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/gHUigOSaVkQ/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Suede",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-04-14T03:46:21Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "NnIjjzMqlQT8Ls0tZklLStGiVCM",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "CtO4z-QV5sw"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-29T21:32:04Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "I survived 130 turns on a 1 tile Island in Civ 5",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/CtO4z-QV5sw/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/CtO4z-QV5sw/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/CtO4z-QV5sw/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/CtO4z-QV5sw/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/CtO4z-QV5sw/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-29T21:32:04Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "LtFwtrq-xXEcn5cylkDJO2XVXZY",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "nziWe_MEnnc"
+      },
+      "snippet": {
+        "publishedAt": "2017-09-26T17:00:12Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "Civ 5 Vox Populi Greece Ep. 1 - Let&#39;s Play Civ 5 Greece Vox Populi Mod",
+        "description": "Hey spuddies! Potatomcwhiskey here and today we're doing a let's play of Civ 5 with the Vox Populi Mod as Greece! I'm going to ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/nziWe_MEnnc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/nziWe_MEnnc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/nziWe_MEnnc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/nziWe_MEnnc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/nziWe_MEnnc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2017-09-26T17:00:12Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "plGw3eHYhJoWbrBIV30YVlMBKwQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "kIazhDLamZc"
+      },
+      "snippet": {
+        "publishedAt": "2025-02-11T20:00:30Z",
+        "channelId": "UCCbfB3cQtkEAiKfdRQnfQvw",
+        "title": "How different is Civilization 7?",
+        "description": "Are YOU picking up the new Civ? Full Episode Here: https://www.youtube.com/watch?v=8H3SQ2CN6PI New Merch at the store!",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/kIazhDLamZc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/kIazhDLamZc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/kIazhDLamZc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/kIazhDLamZc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/kIazhDLamZc/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Jesse Cox",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-02-11T20:00:30Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "V_FdLmIsBgSMyaC9myIEjv7zAW4",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "k_la4pkrJOg"
+      },
+      "snippet": {
+        "publishedAt": "2024-11-20T00:48:47Z",
+        "channelId": "UCWj7XnnfbKHGVnZ8iSoETSQ",
+        "title": "Mapajahit? ❌😭 #Civ7",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/k_la4pkrJOg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/k_la4pkrJOg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/k_la4pkrJOg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/k_la4pkrJOg/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/k_la4pkrJOg/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Sid Meier's Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-11-20T00:48:47Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "3wRZ5GsNJhJTjdRYBYLoWusr3E8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "O1JzOazrZ-Y"
+      },
+      "snippet": {
+        "publishedAt": "2025-02-10T20:07:41Z",
+        "channelId": "UCNvzD7Z-g64bPXxGzaQaa4g",
+        "title": "Civilization 7 - Before You Buy",
+        "description": "Civilization VII (PC) is the latest in the longrunning franchise, bringing along significant changes to the classic formula. How is it?",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/O1JzOazrZ-Y/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/O1JzOazrZ-Y/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/O1JzOazrZ-Y/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/O1JzOazrZ-Y/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/O1JzOazrZ-Y/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "gameranx",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-02-10T20:07:41Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "bopaLQY3A-GrZdgrwZPrW6cOt2k",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "-bdPmrEhsb8"
+      },
+      "snippet": {
+        "publishedAt": "2025-02-04T17:19:58Z",
+        "channelId": "UCRHXUZ0BxbkU2MYZgsuFgkQ",
+        "title": "Sword. Beats. Tank. - CIVILIZATION 7 Is A PERFECTLY BALANCED GAME With NO EXPLOITS!!!",
+        "description": "Civilization 7 is almost here and the developers decided to give me access for the last few weeks to help them find interesting ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/-bdPmrEhsb8/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/-bdPmrEhsb8/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/-bdPmrEhsb8/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/-bdPmrEhsb8/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/-bdPmrEhsb8/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "The Spiffing Brit",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-02-04T17:19:58Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "26WIT_yTzTupSSETdvnHk-Y53P0",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "IKHCv2UdxCk"
+      },
+      "snippet": {
+        "publishedAt": "2026-10-31T10:49:05Z",
+        "channelId": "UCfejcxThtKpIZPEx9NW-DNw",
+        "title": "КАК ВОЕВАТЬ В ЦИВЕ 5 - ОСНОВЫ",
+        "description": "https://t.me/tech_xx1 - ТГ https://www.twitch.tv/tech_xx1 - Твич https://discord.gg/sZpQuF3 - Дискорд Поддержать материально: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/IKHCv2UdxCk/fhddefault.jpg",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "Tech_xx2",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-10-31T10:49:05Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "v0Mu9WdmoZP57jfYb-9SUziTo9Q",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "lbtq6gnxYZI"
+      },
+      "snippet": {
+        "publishedAt": "2025-01-25T22:37:31Z",
+        "channelId": "UCftAly0-mtfBwWNbTYnMCQA",
+        "title": "The Best District in Civ 6 You&#39;re Not Using",
+        "description": "Preserves are a great district for any strategy and make great use of your high-appeal tiles. Just slap down a few national parks to ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lbtq6gnxYZI/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lbtq6gnxYZI/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lbtq6gnxYZI/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/lbtq6gnxYZI/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/lbtq6gnxYZI/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Ridic Acidic",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-01-25T22:37:31Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "1EV_ExOnH8tAF1lrF4hvNzagEzU",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "vc64oE7uB00"
+      },
+      "snippet": {
+        "publishedAt": "2025-01-13T19:52:17Z",
+        "channelId": "UCWj7XnnfbKHGVnZ8iSoETSQ",
+        "title": "Will you lead like Catherine? #civ7",
+        "description": "",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/vc64oE7uB00/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/vc64oE7uB00/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/vc64oE7uB00/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/vc64oE7uB00/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/vc64oE7uB00/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Sid Meier's Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-01-13T19:52:17Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "Z3eOQhxJYa_M6zDX8Oky0dUNoz8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Alu0vhvGPVo"
+      },
+      "snippet": {
+        "publishedAt": "2026-06-21T15:00:09Z",
+        "channelId": "UCtNTsm4XIQf-TNk5nntGTOA",
+        "title": "Why is Civilization 7 Still Bad?",
+        "description": "I would love it if this game could get it together. _*Support These Videos:*_ Patreon | https://www.patreon.com/Verac GamerSupps ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Alu0vhvGPVo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Alu0vhvGPVo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Alu0vhvGPVo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/Alu0vhvGPVo/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/Alu0vhvGPVo/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Verac",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-06-21T15:00:09Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "cneV_4Ni4XPtYfA3hiYJgtEf6hs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "zxqfcYLiZLk"
+      },
+      "snippet": {
+        "publishedAt": "2026-10-29T15:00:01Z",
+        "channelId": "UC0NJXcTE-hddho5eZh0SMXw",
+        "title": "SERT SORULARINIZI CEVAPLIYORUZ #1 - Civilization V",
+        "description": "Canlı yayın oyun kesitlerimiz bu kanalda. Oyun canlı yayınlarımız Kick kanalımızda, sohbet muhabbet canlı yayınlarımız ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/zxqfcYLiZLk/fhddefault.jpg",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "MuratAbiGF Oyun",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-10-29T15:00:01Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "99F_l78QWAA_cIgrbgAXGYAciCw",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "lCs1jmSg6gc"
+      },
+      "snippet": {
+        "publishedAt": "2025-01-11T16:10:40Z",
+        "channelId": "UCvJNJ8HF5BWrErL-RpvqbYQ",
+        "title": "The older Civ games are unpredictable and you need to try them",
+        "description": "The Civilization Franchise is a blessing to strategy fans, and constantly delivers unexpected twists and turns. We're going to do a ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/lCs1jmSg6gc/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/lCs1jmSg6gc/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/lCs1jmSg6gc/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/lCs1jmSg6gc/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          }
+        },
+        "channelTitle": "Suede",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-01-11T16:10:40Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "L35mGPZ53e5rrzBORGL6C-1dvX8",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "IPoDc86uPT0"
+      },
+      "snippet": {
+        "publishedAt": "2026-09-04T17:00:26Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "CIV 7 IS FREE! - New Player Guide (First Time Player Tutorial Video)",
+        "description": "Free until Sept 10th. 50% off until Sept 18th STEAM LINK: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/IPoDc86uPT0/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/IPoDc86uPT0/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/IPoDc86uPT0/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/IPoDc86uPT0/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/IPoDc86uPT0/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2026-09-04T17:00:26Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "QHP7vmOjw4ErhIagBgpySmrCLLs",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "Q0WV7GkymAg"
+      },
+      "snippet": {
+        "publishedAt": "2023-07-25T20:00:08Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "The only guide to Settling in Civ 6 a new player will ever need - Ancient Era - Civ 6 Rome Tutorial",
+        "description": "Twitter: https://twitter.com/PotatoMcWhiskey ▻ Discord: https://discord.gg/5bwyDyD ▻ Subscribe: ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Q0WV7GkymAg/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Q0WV7GkymAg/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Q0WV7GkymAg/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/Q0WV7GkymAg/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/Q0WV7GkymAg/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-07-25T20:00:08Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "--sUF3JFCvyJG5Mw9t598MoQPrQ",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "btddC2caFMM"
+      },
+      "snippet": {
+        "publishedAt": "2024-10-23T19:41:03Z",
+        "channelId": "UCAF_yy-Y4yl4VMiQ7RV3STw",
+        "title": "I&#39;m **Really** bad at Civilization 5 - Deity Canada",
+        "description": "LekMod: https://www.reddit.com/r/nqmod/comments/j1y36m/current_map_mod_links/",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/btddC2caFMM/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/btddC2caFMM/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/btddC2caFMM/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/btddC2caFMM/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/btddC2caFMM/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "PotatoMcWhiskey",
+        "liveBroadcastContent": "none",
+        "publishTime": "2024-10-23T19:41:03Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "ffLlVYDhy8ZD2Df0Wqt2LuslWas",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "R0U4NueJuVo"
+      },
+      "snippet": {
+        "publishedAt": "2025-03-27T12:00:37Z",
+        "channelId": "UCCEBBOJXdQ3lwoCtYkCnIRQ",
+        "title": "Don&#39;t forget this quick tip when specializing towns! ( Civ 7 )",
+        "description": "Check out the full VOD which explains the first 30 turns of Civ 7, specifically tailored to 3 difficulty levels, so you're covered ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/R0U4NueJuVo/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/R0U4NueJuVo/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/R0U4NueJuVo/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/R0U4NueJuVo/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/R0U4NueJuVo/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Ursa Ryan",
+        "liveBroadcastContent": "none",
+        "publishTime": "2025-03-27T12:00:37Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "gY58tzGJr0MYqGUgJIEYh9-LQBo",
+      "id": {
+        "kind": "youtube#video",
+        "videoId": "YSYOYJOvrRs"
+      },
+      "snippet": {
+        "publishedAt": "2014-02-28T20:08:56Z",
+        "channelId": "UCWj7XnnfbKHGVnZ8iSoETSQ",
+        "title": "Civilization V: Wonders of the Ancient World Scenario Pack",
+        "description": "The Wonders of the Ancient World Scenario Pack adds three new wonders to Sid Meier's Civilization V: The Mausoleum of ...",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/YSYOYJOvrRs/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/YSYOYJOvrRs/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/YSYOYJOvrRs/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/YSYOYJOvrRs/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/YSYOYJOvrRs/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Sid Meier's Civilization",
+        "liveBroadcastContent": "none",
+        "publishTime": "2014-02-28T20:08:56Z"
+      }
+    }
+  ]
+}

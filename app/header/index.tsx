@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Button } from '~/components/button';
+import { Button } from '~/components/button/index.js';
 import MockLogo from '../../assets/images/mock-logo.png';
 
 const Header = () => {
