@@ -7,9 +7,9 @@ import {
   ScrollRestoration,
 } from 'react-router';
 
-import type { Route } from './+types/root';
+import type { Route } from './+types/root.js';
 import './app.css';
-import Header from './header';
+import Header from './header/index.js';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
