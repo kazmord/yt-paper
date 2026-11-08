@@ -3,7 +3,10 @@ import type { Route } from './+types/index.js';
 import { TextInput } from '~/components/text-input/index.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import MockData from '../../../mock/mock-search.json' with { type: 'json' };
-import VideoPickerCard from '~/components/video-picker-card/index.js';
+import VideoPickerCard, {
+  VideoPickerCardState,
+  type VideoPickerCardStatesType,
+} from '~/components/video-picker-card/index.tsx';
 import { defaultVideo, searchResultToVideoList } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
 
@@ -58,11 +61,21 @@ const SearchView = ({
 
 const PickView = () => {
   const pickableVideos = useRef<Video[]>([]);
-
+  const savedVideos = useRef<Video[]>([]);
+  const trashedVideos = useRef<Video[]>([]);
   const [leftCardVideo, setLeftCardVideo] = useState<Video>(defaultVideo);
   const [middleCardVideo, setMiddleCardVideo] = useState<Video>(defaultVideo);
   const [rightCardVideo, setRightCardVideo] = useState<Video>(defaultVideo);
 
+  const [leftCardState, setLeftCardState] = useState<VideoPickerCardStatesType>(
+    VideoPickerCardState.NORMAL
+  );
+  const [middleCardState, setMiddleCardState] =
+    useState<VideoPickerCardStatesType>(VideoPickerCardState.NORMAL);
+  const [rightCardState, setRightCardState] =
+    useState<VideoPickerCardStatesType>(VideoPickerCardState.NORMAL);
+
+  console.log('on render, left card state is', leftCardState);
   const pickVideo = useCallback((list: Video[]) => {
     if (!pickableVideos.current.length) {
       return defaultVideo;
@@ -70,7 +83,6 @@ const PickView = () => {
     const resIndex = Math.floor(Math.random() * list.length);
     const res = list[resIndex];
     pickableVideos.current.splice(resIndex, 1);
-    console.log(pickableVideos.current);
     return res;
   }, []);
 
@@ -78,6 +90,36 @@ const PickView = () => {
     setLeftCardVideo(pickVideo(pickableVideos.current));
     setMiddleCardVideo(pickVideo(pickableVideos.current));
     setRightCardVideo(pickVideo(pickableVideos.current));
+    setLeftCardState('Normal');
+    setMiddleCardState('Normal');
+    setRightCardState('Normal');
+    console.log('picked!');
+  }, []);
+
+  const handleSelections = useCallback(() => {
+    const handleState = (state: VideoPickerCardStatesType, video: Video) => {
+      console.log('handling, state is', state);
+      switch (state) {
+        case 'Save':
+          savedVideos.current.push(video);
+          break;
+        case 'Trash':
+          trashedVideos.current.push(video);
+          break;
+      }
+    };
+
+    handleState(leftCardState, leftCardVideo);
+    handleState(middleCardState, middleCardVideo);
+    handleState(rightCardState, rightCardVideo);
+  }, []);
+
+  const rerollCards = useCallback(() => {
+    handleSelections();
+    pickCardVideos();
+    console.log(pickableVideos.current);
+    console.log(savedVideos.current);
+    console.log(trashedVideos.current);
   }, []);
 
   useEffect(() => {
@@ -90,19 +132,22 @@ const PickView = () => {
       <div className="flex flex-row justify-center align-middle gap-4 h-full">
         <VideoPickerCard
           video={leftCardVideo}
-          onClick={() => {}}
+          state={leftCardState}
+          setState={setLeftCardState}
         ></VideoPickerCard>
         <VideoPickerCard
           video={middleCardVideo}
-          onClick={() => {}}
+          state={middleCardState}
+          setState={setMiddleCardState}
         ></VideoPickerCard>
         <VideoPickerCard
           video={rightCardVideo}
-          onClick={() => {}}
+          state={rightCardState}
+          setState={setRightCardState}
         ></VideoPickerCard>
       </div>
       <div className="flex justify-end my-4">
-        <Button onClick={pickCardVideos}>hi</Button>
+        <Button onClick={rerollCards}>hi</Button>
       </div>
 
       <div className="h-full"></div>
