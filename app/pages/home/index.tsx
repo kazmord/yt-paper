@@ -70,7 +70,7 @@ const PickView = () => {
     const resIndex = Math.floor(Math.random() * list.length);
     const res = list[resIndex];
     pickableVideos.current.splice(resIndex, 1);
-    console.log('id', id, pickableVideos.current);
+    console.log(pickableVideos.current);
     return res;
   }, []);
 
