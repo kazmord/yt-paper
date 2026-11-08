@@ -1,10 +1,11 @@
 import { Button } from '~/components/button/index.js';
 import type { Route } from './+types/index.js';
 import { TextInput } from '~/components/text-input/index.js';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import MockData from '../../../mock/mock-search.json' with { type: 'json' };
 import VideoPickerCard from '~/components/video-picker-card/index.js';
-import { parseSearchVideo } from './utils.js';
+import { defaultVideo, searchResultToVideoList } from './utils.js';
+import type { Video } from '../../../types/youtube.ts';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -56,22 +57,54 @@ const SearchView = ({
 };
 
 const PickView = () => {
+  const pickableVideos = useRef<Video[]>([]);
+
+  const [leftCardVideo, setLeftCardVideo] = useState<Video>(defaultVideo);
+  const [middleCardVideo, setMiddleCardVideo] = useState<Video>(defaultVideo);
+  const [rightCardVideo, setRightCardVideo] = useState<Video>(defaultVideo);
+
+  const pickVideo = useCallback((list: Video[]) => {
+    if (!pickableVideos.current.length) {
+      return defaultVideo;
+    }
+    const resIndex = Math.floor(Math.random() * list.length);
+    const res = list[resIndex];
+    pickableVideos.current.splice(resIndex, 1);
+    console.log('id', id, pickableVideos.current);
+    return res;
+  }, []);
+
+  const pickCardVideos = useCallback(() => {
+    setLeftCardVideo(pickVideo(pickableVideos.current));
+    setMiddleCardVideo(pickVideo(pickableVideos.current));
+    setRightCardVideo(pickVideo(pickableVideos.current));
+  }, []);
+
+  useEffect(() => {
+    pickableVideos.current = searchResultToVideoList(MockData);
+    pickCardVideos();
+  }, []);
+
   return (
     <div className="flex flex-col justify-self-center h-full m-8">
       <div className="flex flex-row justify-center align-middle gap-4 h-full">
         <VideoPickerCard
-          video={parseSearchVideo(MockData.items[0].snippet)}
+          video={leftCardVideo}
           onClick={() => {}}
         ></VideoPickerCard>
         <VideoPickerCard
-          video={parseSearchVideo(MockData.items[1].snippet)}
+          video={middleCardVideo}
           onClick={() => {}}
         ></VideoPickerCard>
         <VideoPickerCard
-          video={parseSearchVideo(MockData.items[2].snippet)}
+          video={rightCardVideo}
           onClick={() => {}}
         ></VideoPickerCard>
       </div>
+      <div className="flex justify-end my-4">
+        <Button onClick={pickCardVideos}>hi</Button>
+      </div>
+
       <div className="h-full"></div>
     </div>
   );

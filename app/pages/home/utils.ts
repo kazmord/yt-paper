@@ -1,5 +1,17 @@
 import ThumbnailNotFound from '../../../assets/images/thumbnail-not-found.png';
-import type { Thumbnails, Snippet, Video } from '../../../types/youtube.js';
+import type {
+  Thumbnails,
+  Snippet,
+  Video,
+  SearchAPIResponse,
+  Item,
+} from '../../../types/youtube.js';
+
+export const defaultVideo: Video = {
+  title: '',
+  channelTitle: 'No Video',
+  thumbnailUrl: ThumbnailNotFound,
+};
 
 const getHighestResThumbnail = (thumbnails: Thumbnails) => {
   return (
@@ -18,4 +30,8 @@ export const parseSearchVideo = (video: Snippet): Video => {
     channelTitle: video.channelTitle,
     thumbnailUrl: getHighestResThumbnail(video.thumbnails),
   };
+};
+
+export const searchResultToVideoList = (search: SearchAPIResponse): Video[] => {
+  return search.items.map((item: Item) => parseSearchVideo(item.snippet));
 };
