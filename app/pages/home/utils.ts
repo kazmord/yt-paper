@@ -11,6 +11,7 @@ export const defaultVideo: Video = {
   title: '',
   channelTitle: 'No Video',
   thumbnailUrl: ThumbnailNotFound,
+  url: 'NOVIDEOFOUND',
 };
 
 const getHighestResThumbnail = (thumbnails: Thumbnails) => {
@@ -24,14 +25,15 @@ const getHighestResThumbnail = (thumbnails: Thumbnails) => {
   );
 };
 
-export const parseSearchVideo = (video: Snippet): Video => {
+export const parseSearchVideo = (video: Item): Video => {
   return {
-    title: video.title,
-    channelTitle: video.channelTitle,
-    thumbnailUrl: getHighestResThumbnail(video.thumbnails),
+    title: video.snippet.title,
+    channelTitle: video.snippet.channelTitle,
+    thumbnailUrl: getHighestResThumbnail(video.snippet.thumbnails),
+    url: video.id.videoId,
   };
 };
 
 export const searchResultToVideoList = (search: SearchAPIResponse): Video[] => {
-  return search.items.map((item: Item) => parseSearchVideo(item.snippet));
+  return search.items.map((item: Item) => parseSearchVideo(item));
 };

@@ -63,6 +63,7 @@ const PickView = () => {
   const pickableVideos = useRef<Video[]>([]);
   const savedVideos = useRef<Video[]>([]);
   const trashedVideos = useRef<Video[]>([]);
+
   const [leftCardVideo, setLeftCardVideo] = useState<Video>(defaultVideo);
   const [middleCardVideo, setMiddleCardVideo] = useState<Video>(defaultVideo);
   const [rightCardVideo, setRightCardVideo] = useState<Video>(defaultVideo);
@@ -75,7 +76,6 @@ const PickView = () => {
   const [rightCardState, setRightCardState] =
     useState<VideoPickerCardStatesType>(VideoPickerCardState.NORMAL);
 
-  console.log('on render, left card state is', leftCardState);
   const pickVideo = useCallback((list: Video[]) => {
     if (!pickableVideos.current.length) {
       return defaultVideo;
@@ -96,7 +96,7 @@ const PickView = () => {
     console.log('picked!');
   }, []);
 
-  const handleSelections = useCallback(() => {
+  const handleSelections = () => {
     const handleState = (state: VideoPickerCardStatesType, video: Video) => {
       console.log('handling, state is', state);
       switch (state) {
@@ -112,15 +112,16 @@ const PickView = () => {
     handleState(leftCardState, leftCardVideo);
     handleState(middleCardState, middleCardVideo);
     handleState(rightCardState, rightCardVideo);
-  }, []);
+  };
 
-  const rerollCards = useCallback(() => {
+  const rerollCards = () => {
+    console.log('reroll card left state', leftCardState);
     handleSelections();
     pickCardVideos();
     console.log(pickableVideos.current);
     console.log(savedVideos.current);
     console.log(trashedVideos.current);
-  }, []);
+  };
 
   useEffect(() => {
     pickableVideos.current = searchResultToVideoList(MockData);
@@ -145,6 +146,9 @@ const PickView = () => {
           state={rightCardState}
           setState={setRightCardState}
         ></VideoPickerCard>
+      </div>
+      <div>
+        <p>{savedVideos.current.length + (leftCardState === 'Save' ? 1 : 0)}</p>
       </div>
       <div className="flex justify-end my-4">
         <Button onClick={rerollCards}>hi</Button>

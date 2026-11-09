@@ -13,15 +13,15 @@ export type VideoPickerCardStatesType =
 const stateStyles = {
   Normal: {
     background: 'bg-blue-500',
-    hoverBg: 'bg-blue-700',
+    hoverBg: 'hover:bg-blue-700',
   },
   Save: {
     background: 'bg-yellow-500',
-    hoverBg: 'bg-yellow-700',
+    hoverBg: 'hover:bg-yellow-600',
   },
   Trash: {
     background: 'bg-red-500',
-    hoverBg: 'bg-red-700',
+    hoverBg: 'hover:bg-red-700',
   },
 };
 
@@ -53,12 +53,6 @@ const toggleTrashState = (
   console.log('hover color:', stateStyles[state]?.hoverBg ?? 'bg-blue-700');
 };
 
-// pass a state variable into this card
-// states = NORMAL / SAVE / TRASH
-// state influences styling
-
-// pass functions into this card to change the state of this card
-// hopefully this will impact the parent component and allow us to change the appropriate arrays
 const VideoPickerCard = ({
   video,
   state,
@@ -71,17 +65,30 @@ const VideoPickerCard = ({
   [prop: string]: any;
 }) => {
   return (
-    <button
-      className={`flex-1 grow ${stateStyles[state]?.background ?? 'bg-blue-500'} hover:${stateStyles[state]?.hoverBg ?? 'bg-blue-700'} text-white p-4 rounded`}
-      onClick={() => toggleSaveState(state, setState)}
-      {...props}
-    >
-      <div className="flex flex-col h-full justify-start">
-        <img className="w-full aspect-16/9" src={video.thumbnailUrl}></img>
-        <p className="text-left font-bold line-clamp-1">{video.channelTitle}</p>
-        <p className="text-left line-clamp-3 h-[3lh]">{video.title}</p>
-      </div>
-    </button>
+    <div className="flex-1 grow">
+      <button
+        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} text-white p-4 rounded`}
+        onClick={() => toggleSaveState(state, setState)}
+        {...props}
+      >
+        <div className="flex flex-col h-full justify-start">
+          <img className="w-full aspect-16/9" src={video.thumbnailUrl}></img>
+          <p className="text-left font-bold line-clamp-1">
+            {video.channelTitle}
+          </p>
+          <p className="text-left line-clamp-3 h-[3lh]">{video.title}</p>
+        </div>
+      </button>
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleTrashState(state, setState);
+        }}
+        className="flex bg-red-800 justify-self-start p-2 rounded my-2"
+      >
+        Trash
+      </button>
+    </div>
   );
 };
 
