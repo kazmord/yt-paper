@@ -25,50 +25,68 @@ const stateStyles = {
   },
 };
 
-const toggleSaveState = (
-  state: VideoPickerCardStatesType,
-  setState: Dispatch<SetStateAction<VideoPickerCardStatesType>>
+const setState = (
+  states: VideoPickerCardStatesType[],
+  cardIndex: number,
+  stateLogic: (...any: any) => VideoPickerCardStatesType,
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>
 ) => {
+  setStates(
+    states.map((s: VideoPickerCardStatesType, idx: number) => {
+      if (idx === cardIndex) {
+        return stateLogic();
+      } else {
+        return states[idx];
+      }
+    })
+  );
+};
+
+const toggleSaveState = (
+  states: VideoPickerCardStatesType[],
+  cardIndex: number,
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>
+) => {
+  const state = states[cardIndex];
   if (state === 'Save') {
-    setState('Normal');
+    setState(states, cardIndex, () => 'Normal', setStates);
   } else {
-    setState('Save');
+    setState(states, cardIndex, () => 'Save', setStates);
   }
-  console.log('setting state to', state);
-  console.log('color:', stateStyles[state]?.background ?? 'bg-blue-500');
-  console.log('hover color:', stateStyles[state]?.hoverBg ?? 'bg-blue-700');
 };
 
 const toggleTrashState = (
-  state: VideoPickerCardStatesType,
-  setState: Dispatch<SetStateAction<VideoPickerCardStatesType>>
+  states: VideoPickerCardStatesType[],
+  cardIndex: number,
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>
 ) => {
+  const state = states[cardIndex];
   if (state === 'Trash') {
-    setState('Normal');
+    setState(states, cardIndex, () => 'Normal', setStates);
   } else {
-    setState('Trash');
+    setState(states, cardIndex, () => 'Trash', setStates);
   }
-  console.log('setting state to', state);
-  console.log('color:', stateStyles[state]?.background ?? 'bg-blue-500');
-  console.log('hover color:', stateStyles[state]?.hoverBg ?? 'bg-blue-700');
 };
 
 const VideoPickerCard = ({
   video,
-  state,
-  setState,
+  cardIndex,
+  states,
+  setStates,
   ...props
 }: {
   video: Video;
-  state: VideoPickerCardStatesType;
-  setState: Dispatch<SetStateAction<VideoPickerCardStatesType>>;
+  cardIndex: number;
+  states: VideoPickerCardStatesType[];
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>;
   [prop: string]: any;
 }) => {
+  const state = states[cardIndex];
   return (
     <div className="flex-1 grow">
       <button
         className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} text-white p-4 rounded`}
-        onClick={() => toggleSaveState(state, setState)}
+        onClick={() => toggleSaveState(states, cardIndex, setStates)}
         {...props}
       >
         <div className="flex flex-col h-full justify-start">
@@ -80,9 +98,8 @@ const VideoPickerCard = ({
         </div>
       </button>
       <button
-        onClick={(e) => {
-          e.stopPropagation();
-          toggleTrashState(state, setState);
+        onClick={() => {
+          toggleTrashState(states, cardIndex, setStates);
         }}
         className="flex bg-red-800 justify-self-start p-2 rounded my-2"
       >

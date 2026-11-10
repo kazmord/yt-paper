@@ -59,99 +59,132 @@ const SearchView = ({
   );
 };
 
+const randomDisplayVideo = (list: Video[]) => {
+  if (!list.length) {
+    return defaultVideo;
+  }
+  const resIndex = Math.floor(Math.random() * list.length);
+  const res = list[resIndex];
+  list.splice(resIndex, 1);
+  return res;
+};
+
+const randomDisplayVideos = (
+  list: Video[],
+  cardVideosLength: number,
+  setCardVideos: React.Dispatch<React.SetStateAction<Video[]>>,
+  setCardStates: React.Dispatch<
+    React.SetStateAction<VideoPickerCardStatesType[]>
+  >
+) => {
+  setCardVideos(
+    Array.from({ length: cardVideosLength }, () => randomDisplayVideo(list))
+  );
+  setCardStates(new Array(cardVideosLength).fill(VideoPickerCardState.NORMAL));
+  console.log('picked!');
+};
+
+const handleSelections = (
+  cardVideos: Video[],
+  cardStates: VideoPickerCardStatesType[],
+  savedVideos: Video[],
+  trashedVideos: Video[]
+) => {
+  const handleState = (state: VideoPickerCardStatesType, video: Video) => {
+    console.log('handling, state is', state);
+    switch (state) {
+      case 'Save':
+        savedVideos.push(video);
+        break;
+      case 'Trash':
+        trashedVideos.push(video);
+        break;
+    }
+  };
+
+  cardVideos.forEach((vid: Video, idx: number) => {
+    handleState(cardStates[idx], vid);
+  });
+};
+
+const rerollCards = (
+  cardVideos: Video[],
+  cardStates: VideoPickerCardStatesType[],
+  setCardVideos: React.Dispatch<React.SetStateAction<Video[]>>,
+  setCardStates: React.Dispatch<
+    React.SetStateAction<VideoPickerCardStatesType[]>
+  >,
+  pickableVideos: Video[],
+  savedVideos: Video[],
+  trashedVideos: Video[]
+) => {
+  handleSelections(cardVideos, cardStates, savedVideos, trashedVideos);
+  randomDisplayVideos(
+    pickableVideos,
+    cardVideos.length,
+    setCardVideos,
+    setCardStates
+  );
+  console.log(pickableVideos);
+  console.log(savedVideos);
+  console.log(trashedVideos);
+};
+
 const PickView = () => {
   const pickableVideos = useRef<Video[]>([]);
   const savedVideos = useRef<Video[]>([]);
   const trashedVideos = useRef<Video[]>([]);
 
-  const [leftCardVideo, setLeftCardVideo] = useState<Video>(defaultVideo);
-  const [middleCardVideo, setMiddleCardVideo] = useState<Video>(defaultVideo);
-  const [rightCardVideo, setRightCardVideo] = useState<Video>(defaultVideo);
-
-  const [leftCardState, setLeftCardState] = useState<VideoPickerCardStatesType>(
-    VideoPickerCardState.NORMAL
+  const [cardVideos, setCardVideos] = useState<Video[]>(
+    new Array(3).fill(defaultVideo)
   );
-  const [middleCardState, setMiddleCardState] =
-    useState<VideoPickerCardStatesType>(VideoPickerCardState.NORMAL);
-  const [rightCardState, setRightCardState] =
-    useState<VideoPickerCardStatesType>(VideoPickerCardState.NORMAL);
-
-  const pickVideo = useCallback((list: Video[]) => {
-    if (!pickableVideos.current.length) {
-      return defaultVideo;
-    }
-    const resIndex = Math.floor(Math.random() * list.length);
-    const res = list[resIndex];
-    pickableVideos.current.splice(resIndex, 1);
-    return res;
-  }, []);
-
-  const pickCardVideos = useCallback(() => {
-    setLeftCardVideo(pickVideo(pickableVideos.current));
-    setMiddleCardVideo(pickVideo(pickableVideos.current));
-    setRightCardVideo(pickVideo(pickableVideos.current));
-    setLeftCardState('Normal');
-    setMiddleCardState('Normal');
-    setRightCardState('Normal');
-    console.log('picked!');
-  }, []);
-
-  const handleSelections = () => {
-    const handleState = (state: VideoPickerCardStatesType, video: Video) => {
-      console.log('handling, state is', state);
-      switch (state) {
-        case 'Save':
-          savedVideos.current.push(video);
-          break;
-        case 'Trash':
-          trashedVideos.current.push(video);
-          break;
-      }
-    };
-
-    handleState(leftCardState, leftCardVideo);
-    handleState(middleCardState, middleCardVideo);
-    handleState(rightCardState, rightCardVideo);
-  };
-
-  const rerollCards = () => {
-    console.log('reroll card left state', leftCardState);
-    handleSelections();
-    pickCardVideos();
-    console.log(pickableVideos.current);
-    console.log(savedVideos.current);
-    console.log(trashedVideos.current);
-  };
+  const [cardStates, setCardStates] = useState<VideoPickerCardStatesType[]>(
+    new Array(3).fill(VideoPickerCardState.NORMAL)
+  );
 
   useEffect(() => {
     pickableVideos.current = searchResultToVideoList(MockData);
-    pickCardVideos();
+    randomDisplayVideos(
+      pickableVideos.current,
+      cardVideos.length,
+      setCardVideos,
+      setCardStates
+    );
   }, []);
 
   return (
     <div className="flex flex-col justify-self-center h-full m-8">
       <div className="flex flex-row justify-center align-middle gap-4 h-full">
-        <VideoPickerCard
-          video={leftCardVideo}
-          state={leftCardState}
-          setState={setLeftCardState}
-        ></VideoPickerCard>
-        <VideoPickerCard
-          video={middleCardVideo}
-          state={middleCardState}
-          setState={setMiddleCardState}
-        ></VideoPickerCard>
-        <VideoPickerCard
-          video={rightCardVideo}
-          state={rightCardState}
-          setState={setRightCardState}
-        ></VideoPickerCard>
+        {cardVideos.map((video, idx) => {
+          return (
+            <VideoPickerCard
+              video={video}
+              cardIndex={idx}
+              states={cardStates}
+              setStates={setCardStates}
+            />
+          );
+        })}
       </div>
       <div>
-        <p>{savedVideos.current.length + (leftCardState === 'Save' ? 1 : 0)}</p>
+        <p>{savedVideos.current.length}</p>
       </div>
       <div className="flex justify-end my-4">
-        <Button onClick={rerollCards}>hi</Button>
+        <Button
+          onClick={() =>
+            rerollCards(
+              cardVideos,
+              cardStates,
+              setCardVideos,
+              setCardStates,
+              pickableVideos.current,
+              savedVideos.current,
+              trashedVideos.current
+            )
+          }
+        >
+          Reroll
+        </Button>
       </div>
 
       <div className="h-full"></div>
