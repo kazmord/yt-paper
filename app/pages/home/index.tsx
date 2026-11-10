@@ -1,10 +1,14 @@
 import { Button } from '~/components/button/index.js';
 import type { Route } from './+types/index.js';
 import { TextInput } from '~/components/text-input/index.js';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import MockData from '../../../mock/mock-search.json' with { type: 'json' };
-import VideoPickerCard from '~/components/video-picker-card/index.js';
-import { parseSearchVideo } from './utils.js';
+import VideoPickerCard, {
+  VideoPickerCardState,
+  type VideoPickerCardStatesType,
+} from '~/components/video-picker-card/index.tsx';
+import { defaultVideo, searchResultToVideoList } from './utils.js';
+import type { Video } from '../../../types/youtube.ts';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -55,23 +59,134 @@ const SearchView = ({
   );
 };
 
+const randomDisplayVideo = (list: Video[]) => {
+  if (!list.length) {
+    return defaultVideo;
+  }
+  const resIndex = Math.floor(Math.random() * list.length);
+  const res = list[resIndex];
+  list.splice(resIndex, 1);
+  return res;
+};
+
+const randomDisplayVideos = (
+  list: Video[],
+  cardVideosLength: number,
+  setCardVideos: React.Dispatch<React.SetStateAction<Video[]>>,
+  setCardStates: React.Dispatch<
+    React.SetStateAction<VideoPickerCardStatesType[]>
+  >
+) => {
+  setCardVideos(
+    Array.from({ length: cardVideosLength }, () => randomDisplayVideo(list))
+  );
+  setCardStates(new Array(cardVideosLength).fill(VideoPickerCardState.NORMAL));
+  console.log('picked!');
+};
+
+const handleSelections = (
+  cardVideos: Video[],
+  cardStates: VideoPickerCardStatesType[],
+  savedVideos: Video[],
+  trashedVideos: Video[]
+) => {
+  const handleState = (state: VideoPickerCardStatesType, video: Video) => {
+    console.log('handling, state is', state);
+    switch (state) {
+      case 'Save':
+        savedVideos.push(video);
+        break;
+      case 'Trash':
+        trashedVideos.push(video);
+        break;
+    }
+  };
+
+  cardVideos.forEach((vid: Video, idx: number) => {
+    handleState(cardStates[idx], vid);
+  });
+};
+
+const rerollCards = (
+  cardVideos: Video[],
+  cardStates: VideoPickerCardStatesType[],
+  setCardVideos: React.Dispatch<React.SetStateAction<Video[]>>,
+  setCardStates: React.Dispatch<
+    React.SetStateAction<VideoPickerCardStatesType[]>
+  >,
+  pickableVideos: Video[],
+  savedVideos: Video[],
+  trashedVideos: Video[]
+) => {
+  handleSelections(cardVideos, cardStates, savedVideos, trashedVideos);
+  randomDisplayVideos(
+    pickableVideos,
+    cardVideos.length,
+    setCardVideos,
+    setCardStates
+  );
+  console.log(pickableVideos);
+  console.log(savedVideos);
+  console.log(trashedVideos);
+};
+
 const PickView = () => {
+  const pickableVideos = useRef<Video[]>([]);
+  const savedVideos = useRef<Video[]>([]);
+  const trashedVideos = useRef<Video[]>([]);
+
+  const [cardVideos, setCardVideos] = useState<Video[]>(
+    new Array(3).fill(defaultVideo)
+  );
+  const [cardStates, setCardStates] = useState<VideoPickerCardStatesType[]>(
+    new Array(3).fill(VideoPickerCardState.NORMAL)
+  );
+
+  useEffect(() => {
+    pickableVideos.current = searchResultToVideoList(MockData);
+    randomDisplayVideos(
+      pickableVideos.current,
+      cardVideos.length,
+      setCardVideos,
+      setCardStates
+    );
+  }, []);
+
   return (
     <div className="flex flex-col justify-self-center h-full m-8">
       <div className="flex flex-row justify-center align-middle gap-4 h-full">
-        <VideoPickerCard
-          video={parseSearchVideo(MockData.items[0].snippet)}
-          onClick={() => {}}
-        ></VideoPickerCard>
-        <VideoPickerCard
-          video={parseSearchVideo(MockData.items[1].snippet)}
-          onClick={() => {}}
-        ></VideoPickerCard>
-        <VideoPickerCard
-          video={parseSearchVideo(MockData.items[2].snippet)}
-          onClick={() => {}}
-        ></VideoPickerCard>
+        {cardVideos.map((video, idx) => {
+          return (
+            <VideoPickerCard
+              video={video}
+              cardIndex={idx}
+              states={cardStates}
+              setStates={setCardStates}
+            />
+          );
+        })}
       </div>
+      <div>
+        <p>{savedVideos.current.length}</p>
+      </div>
+      <div className="flex justify-end my-4">
+        <Button
+          onClick={() =>
+            rerollCards(
+              cardVideos,
+              cardStates,
+              setCardVideos,
+              setCardStates,
+              pickableVideos.current,
+              savedVideos.current,
+              trashedVideos.current
+            )
+          }
+        >
+          Reroll
+        </Button>
+      </div>
+
       <div className="h-full"></div>
     </div>
   );

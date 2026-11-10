@@ -60,4 +60,5 @@ export interface Video {
   title: string;
   channelTitle: string;
   thumbnailUrl: string;
+  url: string;
 }
