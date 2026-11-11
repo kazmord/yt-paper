@@ -9,6 +9,7 @@ import VideoPickerCard, {
 } from '~/components/video-picker-card/index.tsx';
 import { defaultVideo, searchResultToVideoList } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
+import { Link } from 'react-router';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -130,6 +131,16 @@ const rerollCards = (
   console.log(trashedVideos);
 };
 
+const getTotalSavingVideoCount = (
+  savedVideos: Video[],
+  cardStates: VideoPickerCardStatesType[]
+) => {
+  return (
+    savedVideos.length +
+    cardStates.filter((state) => state === VideoPickerCardState.SAVE).length
+  );
+};
+
 const PickView = () => {
   const pickableVideos = useRef<Video[]>([]);
   const savedVideos = useRef<Video[]>([]);
@@ -141,6 +152,7 @@ const PickView = () => {
   const [cardStates, setCardStates] = useState<VideoPickerCardStatesType[]>(
     new Array(3).fill(VideoPickerCardState.NORMAL)
   );
+  const [totalSavingVideoCount, setTotalSavingVideoCount] = useState(0);
 
   useEffect(() => {
     pickableVideos.current = searchResultToVideoList(MockData);
@@ -151,6 +163,12 @@ const PickView = () => {
       setCardStates
     );
   }, []);
+
+  useEffect(() => {
+    setTotalSavingVideoCount(
+      getTotalSavingVideoCount(savedVideos.current, cardStates)
+    );
+  });
 
   return (
     <div className="flex flex-col justify-self-center h-full m-8">
@@ -167,24 +185,30 @@ const PickView = () => {
         })}
       </div>
       <div>
-        <p>{savedVideos.current.length}</p>
+        <p>{totalSavingVideoCount}</p>
       </div>
       <div className="flex justify-end my-4">
-        <Button
-          onClick={() =>
-            rerollCards(
-              cardVideos,
-              cardStates,
-              setCardVideos,
-              setCardStates,
-              pickableVideos.current,
-              savedVideos.current,
-              trashedVideos.current
-            )
-          }
-        >
-          Reroll
-        </Button>
+        {totalSavingVideoCount < 10 ? (
+          <Button
+            onClick={() =>
+              rerollCards(
+                cardVideos,
+                cardStates,
+                setCardVideos,
+                setCardStates,
+                pickableVideos.current,
+                savedVideos.current,
+                trashedVideos.current
+              )
+            }
+          >
+            Reroll
+          </Button>
+        ) : (
+          <Button>
+            <Link to="/draft-playlist">Go!</Link>
+          </Button>
+        )}
       </div>
 
       <div className="h-full"></div>
