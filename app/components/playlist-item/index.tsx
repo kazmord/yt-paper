@@ -30,7 +30,7 @@ const PlaylistItem = ({
         <p>{video.channelTitle}</p>
         <p>{video.title}</p>
       </div>
-      <div className="flex flex-row justify-self-end">
+      <div className="flex flex-row self-center justify-self-end mx-4">
         {confirmingRemove ? (
           <Button
             onClick={() => {

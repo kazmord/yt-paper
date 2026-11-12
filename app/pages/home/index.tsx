@@ -9,7 +9,8 @@ import VideoPickerCard, {
 } from '~/components/video-picker-card/index.tsx';
 import { defaultVideo, searchResultToVideoList } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
-import { Link } from 'react-router';
+import { LinkButton } from '~/components/link-button/index.tsx';
+import { pageRoutes } from '~/routes.ts';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -205,9 +206,7 @@ const PickView = () => {
             Reroll
           </Button>
         ) : (
-          <Button>
-            <Link to="/draft-playlist">Go!</Link>
-          </Button>
+          <LinkButton to={pageRoutes.draftPlaylist}>Go!</LinkButton>
         )}
       </div>
 
