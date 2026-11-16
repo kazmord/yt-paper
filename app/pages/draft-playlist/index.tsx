@@ -1,4 +1,4 @@
-import PlaylistItem from '~/components/playlist-item/index.tsx';
+import PlaylistItemRemovable from '~/components/playlist-item-removable/index.tsx';
 import type { Route } from './+types/index.ts';
 import type { Video } from '../../../types/youtube.ts';
 import { useEffect, useState } from 'react';
@@ -31,13 +31,13 @@ const DraftPlaylist = () => {
       <div className="flex flex-col gap-4 grow">
         {videos.map((video: Video, idx: number) => {
           return (
-            <PlaylistItem
+            <PlaylistItemRemovable
               videos={videos}
               key={`playlist-item-${idx}`}
               setVideos={setVideos}
               vidIndex={idx}
               removeVideo={removeVideo}
-            ></PlaylistItem>
+            ></PlaylistItemRemovable>
           );
         })}
       </div>
