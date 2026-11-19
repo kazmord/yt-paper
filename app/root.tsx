@@ -10,6 +10,7 @@ import {
 import type { Route } from './+types/root.js';
 import './app.css';
 import Header from './header/index.js';
+import { DraftPlaylistProvider } from '../contexts/draft-context.tsx';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -26,24 +27,26 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className="flex flex-col h-full"
-      style={{ minHeight: '100%' }}
-    >
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body className="flex flex-col h-full">
-        <Header></Header>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
-      </body>
-    </html>
+    <DraftPlaylistProvider>
+      <html
+        lang="en"
+        className="flex flex-col h-full"
+        style={{ minHeight: '100%' }}
+      >
+        <head>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <Meta />
+          <Links />
+        </head>
+        <body className="flex flex-col h-full">
+          <Header></Header>
+          {children}
+          <ScrollRestoration />
+          <Scripts />
+        </body>
+      </html>
+    </DraftPlaylistProvider>
   );
 }
 

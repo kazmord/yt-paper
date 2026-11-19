@@ -1,14 +1,11 @@
 import type { Video } from '../../../types/youtube.ts';
 
 type PlaylistItemType = {
-  videos: Video[];
-  vidIndex: number;
+  video: Video;
   onClick: React.MouseEventHandler<HTMLButtonElement> | undefined;
 };
 
-const PlaylistItem = ({ videos, vidIndex, onClick }: PlaylistItemType) => {
-  const video = videos[vidIndex];
-
+const PlaylistItem = ({ video, onClick }: PlaylistItemType) => {
   return (
     <button
       onClick={onClick}

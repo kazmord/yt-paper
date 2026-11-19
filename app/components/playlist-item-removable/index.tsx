@@ -3,26 +3,13 @@ import type { Video } from '../../../types/youtube.ts';
 import { Button } from '../button/index.tsx';
 
 type PlaylistItemType = {
-  videos: Video[];
-  setVideos: React.Dispatch<React.SetStateAction<Video[]>>;
-  vidIndex: number;
-  removeVideo: (
-    url: string,
-    videos: Video[],
-    setVideos: React.Dispatch<React.SetStateAction<Video[]>>
-  ) => void;
+  video: Video;
+  removeVideo: (url: string) => void;
 };
 
-const PlaylistItemRemovable = ({
-  videos,
-  setVideos,
-  vidIndex,
-  removeVideo,
-}: PlaylistItemType) => {
+const PlaylistItemRemovable = ({ video, removeVideo }: PlaylistItemType) => {
   const [confirmingRemove, setConfirmingRemove] = useState(false);
-  const video = videos[vidIndex];
 
-  console.log('rendering at index', vidIndex, video.url, confirmingRemove);
   return (
     <div className="flex flex-row max-h-[20vh] gap-4 border grow p-2 justify-start">
       <img className="h-full aspect-16/9" src={video.thumbnailUrl}></img>
@@ -35,7 +22,7 @@ const PlaylistItemRemovable = ({
           <Button
             onClick={() => {
               setConfirmingRemove(false);
-              removeVideo(video.url, videos, setVideos);
+              removeVideo(video.url);
             }}
           >
             oh fr?

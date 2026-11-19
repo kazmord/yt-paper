@@ -1,7 +1,7 @@
 import { Button } from '~/components/button/index.js';
 import type { Route } from './+types/index.js';
 import { TextInput } from '~/components/text-input/index.js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import MockData from '../../../mock/mock-search.json' with { type: 'json' };
 import VideoPickerCard, {
   VideoPickerCardState,
@@ -11,6 +11,10 @@ import { defaultVideo, searchResultToVideoList } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
 import { LinkButton } from '~/components/link-button/index.tsx';
 import { pageRoutes } from '~/routes.ts';
+import {
+  DraftPlaylistContext,
+  type DraftPlaylistContextType,
+} from '../../../contexts/draft-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -143,8 +147,10 @@ const getTotalSavingVideoCount = (
 };
 
 const PickView = () => {
+  const { videos } = useContext(
+    DraftPlaylistContext
+  ) as DraftPlaylistContextType;
   const pickableVideos = useRef<Video[]>([]);
-  const savedVideos = useRef<Video[]>([]);
   const trashedVideos = useRef<Video[]>([]);
 
   const [cardVideos, setCardVideos] = useState<Video[]>(
@@ -166,9 +172,7 @@ const PickView = () => {
   }, []);
 
   useEffect(() => {
-    setTotalSavingVideoCount(
-      getTotalSavingVideoCount(savedVideos.current, cardStates)
-    );
+    setTotalSavingVideoCount(getTotalSavingVideoCount(videos, cardStates));
   });
 
   return (
@@ -198,7 +202,7 @@ const PickView = () => {
                 setCardVideos,
                 setCardStates,
                 pickableVideos.current,
-                savedVideos.current,
+                videos,
                 trashedVideos.current
               )
             }
