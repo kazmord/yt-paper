@@ -14,7 +14,11 @@ import { pageRoutes } from '~/routes.ts';
 import {
   DraftPlaylistContext,
   type DraftPlaylistContextType,
-} from '../../../contexts/draft-context.tsx';
+} from '../../contexts/draft-context.tsx';
+import {
+  PrefsContext,
+  type PrefsContextType,
+} from '../../contexts/prefs-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -93,24 +97,20 @@ const randomDisplayVideos = (
 const handleSelections = (
   cardVideos: Video[],
   cardStates: VideoPickerCardStatesType[],
-  savedVideos: Video[],
-  trashedVideos: Video[]
+  addSavedVideo: (video: Video | Video[]) => void,
+  addTrashedVideo: (video: Video | Video[]) => void
 ) => {
-  const handleState = (state: VideoPickerCardStatesType, video: Video) => {
-    console.log('handling, state is', state);
-    switch (state) {
-      case 'Save':
-        savedVideos.push(video);
-        break;
-      case 'Trash':
-        trashedVideos.push(video);
-        break;
-    }
-  };
+  addSavedVideo(
+    cardVideos.filter((video, idx) => {
+      return cardStates[idx] === VideoPickerCardState.SAVE;
+    })
+  );
 
-  cardVideos.forEach((vid: Video, idx: number) => {
-    handleState(cardStates[idx], vid);
-  });
+  addTrashedVideo(
+    cardVideos.filter((video, idx) => {
+      return cardStates[idx] === VideoPickerCardState.TRASH;
+    })
+  );
 };
 
 const rerollCards = (
@@ -121,19 +121,16 @@ const rerollCards = (
     React.SetStateAction<VideoPickerCardStatesType[]>
   >,
   pickableVideos: Video[],
-  savedVideos: Video[],
-  trashedVideos: Video[]
+  addSavedVideo: (video: Video | Video[]) => void,
+  addTrashedVideo: (video: Video | Video[]) => void
 ) => {
-  handleSelections(cardVideos, cardStates, savedVideos, trashedVideos);
+  handleSelections(cardVideos, cardStates, addSavedVideo, addTrashedVideo);
   randomDisplayVideos(
     pickableVideos,
     cardVideos.length,
     setCardVideos,
     setCardStates
   );
-  console.log(pickableVideos);
-  console.log(savedVideos);
-  console.log(trashedVideos);
 };
 
 const getTotalSavingVideoCount = (
@@ -147,11 +144,11 @@ const getTotalSavingVideoCount = (
 };
 
 const PickView = () => {
-  const { videos } = useContext(
+  const { draftVideos, addDraftVideo } = useContext(
     DraftPlaylistContext
   ) as DraftPlaylistContextType;
+  const { addTrashedVideo } = useContext(PrefsContext) as PrefsContextType;
   const pickableVideos = useRef<Video[]>([]);
-  const trashedVideos = useRef<Video[]>([]);
 
   const [cardVideos, setCardVideos] = useState<Video[]>(
     new Array(3).fill(defaultVideo)
@@ -162,7 +159,7 @@ const PickView = () => {
   const [totalSavingVideoCount, setTotalSavingVideoCount] = useState(0);
 
   useEffect(() => {
-    pickableVideos.current = searchResultToVideoList(MockData);
+    pickableVideos.current = searchResultToVideoList(MockData); // test for mock only. TODO: replace with actual search result
     randomDisplayVideos(
       pickableVideos.current,
       cardVideos.length,
@@ -172,7 +169,7 @@ const PickView = () => {
   }, []);
 
   useEffect(() => {
-    setTotalSavingVideoCount(getTotalSavingVideoCount(videos, cardStates));
+    setTotalSavingVideoCount(getTotalSavingVideoCount(draftVideos, cardStates));
   });
 
   return (
@@ -202,15 +199,30 @@ const PickView = () => {
                 setCardVideos,
                 setCardStates,
                 pickableVideos.current,
-                videos,
-                trashedVideos.current
+                addDraftVideo,
+                addTrashedVideo
               )
             }
           >
             Reroll
           </Button>
         ) : (
-          <LinkButton to={pageRoutes.draftPlaylist}>Go!</LinkButton>
+          <LinkButton
+            to={pageRoutes.draftPlaylist}
+            onClick={() =>
+              rerollCards(
+                cardVideos,
+                cardStates,
+                setCardVideos,
+                setCardStates,
+                pickableVideos.current,
+                addDraftVideo,
+                addTrashedVideo
+              )
+            }
+          >
+            Save and complete
+          </LinkButton>
         )}
       </div>
 

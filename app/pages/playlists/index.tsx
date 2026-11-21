@@ -6,7 +6,7 @@ import { YouTubeEmbed } from '~/components/youtube-embed/index.tsx';
 import {
   DraftPlaylistContext,
   type DraftPlaylistContextType,
-} from '../../../contexts/draft-context.tsx';
+} from '../../contexts/draft-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -16,20 +16,20 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const Playlists = () => {
-  const { videos } = useContext(
+  const { draftVideos } = useContext(
     DraftPlaylistContext
   ) as DraftPlaylistContextType;
   const [currentWatching, setCurrentWatching] = useState<string>(
-    videos[0]?.url ?? ''
+    draftVideos[0]?.url ?? ''
   );
   useEffect(() => {
-    setCurrentWatching(videos[0]?.url);
+    setCurrentWatching(draftVideos[0]?.url);
   }, []);
 
   return (
     <div className="flex flex-row gap-4 m-4 overflow-auto">
       <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll">
-        {videos.map((video: Video, idx: number) => {
+        {draftVideos.map((video: Video, idx: number) => {
           return (
             <PlaylistItem
               video={video}
