@@ -182,6 +182,7 @@ const PickView = () => {
               cardIndex={idx}
               states={cardStates}
               setStates={setCardStates}
+              selectable={totalSavingVideoCount < 10}
             />
           );
         })}

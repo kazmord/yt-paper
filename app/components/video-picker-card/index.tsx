@@ -1,10 +1,11 @@
-import type { Dispatch, SetStateAction } from 'react';
+import { useEffect, type Dispatch, type SetStateAction } from 'react';
 import type { Video } from '../../../types/youtube.ts';
 
 export const VideoPickerCardState = {
   NORMAL: 'Normal',
   SAVE: 'Save',
   TRASH: 'Trash',
+  UNSELECTABLE: 'Unselectable',
 } as const;
 
 export type VideoPickerCardStatesType =
@@ -22,6 +23,10 @@ const stateStyles = {
   Trash: {
     background: 'bg-red-500',
     hoverBg: 'hover:bg-red-700',
+  },
+  Unselectable: {
+    background: 'bg-gray-500',
+    hoverBg: 'bg-gray-500',
   },
 };
 
@@ -42,29 +47,37 @@ const setState = (
   );
 };
 
+const unactionedState = (selectable: boolean) => {
+  return selectable
+    ? VideoPickerCardState.NORMAL
+    : VideoPickerCardState.UNSELECTABLE;
+};
+
 const toggleSaveState = (
   states: VideoPickerCardStatesType[],
   cardIndex: number,
-  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>,
+  selectable: boolean
 ) => {
   const state = states[cardIndex];
   if (state === 'Save') {
-    setState(states, cardIndex, () => 'Normal', setStates);
-  } else {
-    setState(states, cardIndex, () => 'Save', setStates);
+    setState(states, cardIndex, () => VideoPickerCardState.NORMAL, setStates);
+  } else if (selectable) {
+    setState(states, cardIndex, () => VideoPickerCardState.SAVE, setStates);
   }
 };
 
 const toggleTrashState = (
   states: VideoPickerCardStatesType[],
   cardIndex: number,
-  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>
+  setStates: Dispatch<SetStateAction<VideoPickerCardStatesType[]>>,
+  selectable: boolean
 ) => {
   const state = states[cardIndex];
   if (state === 'Trash') {
-    setState(states, cardIndex, () => 'Normal', setStates);
+    setState(states, cardIndex, () => unactionedState(selectable), setStates);
   } else {
-    setState(states, cardIndex, () => 'Trash', setStates);
+    setState(states, cardIndex, () => VideoPickerCardState.TRASH, setStates);
   }
 };
 
@@ -73,6 +86,7 @@ const VideoPickerCard = ({
   cardIndex,
   states,
   setStates,
+  selectable,
   ...props
 }: {
   video: Video;
@@ -82,11 +96,27 @@ const VideoPickerCard = ({
   [prop: string]: any;
 }) => {
   const state = states[cardIndex];
+
+  useEffect(() => {
+    if (selectable && state === VideoPickerCardState.UNSELECTABLE) {
+      setState(states, cardIndex, () => VideoPickerCardState.NORMAL, setStates);
+    } else if (!selectable && state === VideoPickerCardState.NORMAL) {
+      setState(
+        states,
+        cardIndex,
+        () => VideoPickerCardState.UNSELECTABLE,
+        setStates
+      );
+    }
+  });
+
   return (
     <div className="flex-1 grow">
       <button
-        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} text-white p-4 rounded`}
-        onClick={() => toggleSaveState(states, cardIndex, setStates)}
+        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} text-white p-4 rounded`}
+        onClick={() =>
+          toggleSaveState(states, cardIndex, setStates, selectable)
+        }
         {...props}
       >
         <div className="flex flex-col h-full justify-start">
@@ -99,7 +129,7 @@ const VideoPickerCard = ({
       </button>
       <button
         onClick={() => {
-          toggleTrashState(states, cardIndex, setStates);
+          toggleTrashState(states, cardIndex, setStates, selectable);
         }}
         className="flex bg-red-800 justify-self-start p-2 rounded my-2"
       >
