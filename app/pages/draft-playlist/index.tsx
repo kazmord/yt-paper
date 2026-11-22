@@ -1,42 +1,30 @@
 import PlaylistItemRemovable from '~/components/playlist-item-removable/index.tsx';
 import type { Route } from './+types/index.ts';
 import type { Video } from '../../../types/youtube.ts';
-import { useEffect, useState } from 'react';
-import { mockPlaylist } from '../../../mock/test-data.ts';
+import { useContext } from 'react';
+import {
+  DraftPlaylistContext,
+  type DraftPlaylistContextType,
+} from '../../contexts/draft-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Playlist' }, { name: 'description', content: 'Welcome!' }];
 }
 
-const removeVideo = (
-  url: string,
-  videos: Video[],
-  setVideos: React.Dispatch<React.SetStateAction<Video[]>>
-) => {
-  setVideos(
-    videos.filter((v: Video) => {
-      return v.url !== url;
-    })
-  );
-};
-
 const DraftPlaylist = () => {
-  const [videos, setVideos] = useState<Video[]>([]);
+  const { draftVideos, removeDraftVideo } = useContext(
+    DraftPlaylistContext
+  ) as DraftPlaylistContextType;
 
-  useEffect(() => setVideos(mockPlaylist), []);
-
-  console.log('rendering playlist. videos: ', videos);
   return (
     <div className="flex flex-col gap-4 m-4 justify-self-center h-full">
       <div className="flex flex-col gap-4 grow">
-        {videos.map((video: Video, idx: number) => {
+        {draftVideos.map((video: Video, idx: number) => {
           return (
             <PlaylistItemRemovable
-              videos={videos}
+              video={video}
               key={`playlist-item-${idx}`}
-              setVideos={setVideos}
-              vidIndex={idx}
-              removeVideo={removeVideo}
+              removeVideo={removeDraftVideo}
             ></PlaylistItemRemovable>
           );
         })}
