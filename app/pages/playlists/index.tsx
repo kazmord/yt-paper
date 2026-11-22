@@ -27,8 +27,8 @@ const Playlists = () => {
   }, []);
 
   return (
-    <div className="flex flex-row gap-4 m-4 overflow-auto">
-      <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll">
+    <div className="flex flex-row gap-4 m-4 overflow-auto h-full">
+      <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll w-[50vw] h-full">
         {draftVideos.map((video: Video, idx: number) => {
           return (
             <PlaylistItem
@@ -41,7 +41,7 @@ const Playlists = () => {
           );
         })}
       </div>
-      <div className="flex w-[100%]">
+      <div className="flex w-full">
         <YouTubeEmbed embedId={currentWatching} />
       </div>
     </div>
