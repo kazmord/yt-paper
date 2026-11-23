@@ -11,17 +11,24 @@ export type PlaylistContextType = {
   setDraftVideos: (videos: Video[]) => void;
   addDraftVideo: (video: Video | Video[]) => void;
   removeDraftVideo: (url: string) => void;
-  //createdPlaylists: Playlist[];
-  //createPlaylist: (playlist: Playlist) => void;
+  createdPlaylists: Playlist[];
+  confirmPlaylist: () => void;
 };
 
 export const PlaylistContext = createContext<PlaylistContextType | null>(null);
 
 export const PlaylistProvider = ({ children }: { children: ReactNode }) => {
   const [draftVideos, setDraftVideosInState] = useState<Video[]>([]);
+  const [createdPlaylists, setCreatedPlaylistsInState] = useState<Playlist[]>(
+    []
+  );
+
   useEffect(() => {
     setDraftVideosInState(
       JSON.parse(window.localStorage.getItem('draftVideos') ?? '[]')
+    );
+    setCreatedPlaylistsInState(
+      JSON.parse(window.localStorage.getItem('createdPlaylists') ?? '[]')
     );
   }, []);
 
@@ -46,9 +53,32 @@ export const PlaylistProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
+  const createPlaylist = (videos: Video[]) => {
+    setCreatedPlaylistsInState([
+      ...createdPlaylists,
+      { videos: videos, creationTimestamp: new Date() },
+    ]);
+    window.localStorage.setItem(
+      'createdPlaylists',
+      JSON.stringify(createdPlaylists)
+    );
+  };
+
+  const confirmPlaylist = () => {
+    createPlaylist(draftVideos);
+    setDraftVideos([]);
+  };
+
   return (
     <PlaylistContext
-      value={{ draftVideos, setDraftVideos, addDraftVideo, removeDraftVideo }}
+      value={{
+        draftVideos,
+        setDraftVideos,
+        addDraftVideo,
+        removeDraftVideo,
+        createdPlaylists,
+        confirmPlaylist,
+      }}
     >
       {children}
     </PlaylistContext>

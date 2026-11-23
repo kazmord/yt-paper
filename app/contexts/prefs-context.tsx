@@ -1,25 +1,38 @@
 import { createContext, useEffect, useState, type ReactNode } from 'react';
 import type { Video } from '../../types/youtube.ts';
 
+const preferenceDefaults = {
+  maxPlaylistSize: 10,
+};
+
 export type PrefsContextType = {
   trashedVideos: Video[];
   setTrashedVideos: (videos: Video[]) => void;
   addTrashedVideo: (video: Video | Video[]) => void;
   removeTrashedVideo: (url: string) => void;
-  preferences: { [prop: string]: any };
+  preferences: typeof preferenceDefaults;
+  setPreference: (pref: keyof typeof preferenceDefaults, newValue: any) => void;
 };
 
 export const PrefsContext = createContext<PrefsContextType | null>(null);
 
 export const PrefsProvider = ({ children }: { children: ReactNode }) => {
-  //https://bobbyhadz.com/blog/javascript-referenceerror-window-is-not-defined
-
   const [trashedVideos, setTrashedVideosInState] = useState<Video[]>([]);
+  const [preferences, setPreferencesInState] =
+    useState<typeof preferenceDefaults>(preferenceDefaults);
 
   useEffect(() => {
     setTrashedVideosInState(
       JSON.parse(window.localStorage.getItem('trashedVideos') ?? '[]')
     );
+    setPreferencesInState(() => {
+      const storedPrefs = window.localStorage.getItem('trashedVideos');
+      if (storedPrefs) {
+        return { ...preferenceDefaults, ...JSON.parse(storedPrefs) };
+      } else {
+        return preferenceDefaults;
+      }
+    });
   }, []);
 
   const setTrashedVideos = (videos: Video[]) => {
@@ -43,7 +56,16 @@ export const PrefsProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
-  const preferences = {};
+  const setPreference = (
+    pref: keyof typeof preferenceDefaults,
+    newValue: any
+  ) => {
+    if (typeof newValue !== typeof preferenceDefaults[pref]) {
+      console.error('Invalid type when setting preference', pref);
+      return;
+    }
+    setPreferencesInState({ ...preferences, ...{ [pref]: newValue } });
+  };
 
   return (
     <PrefsContext
@@ -53,6 +75,7 @@ export const PrefsProvider = ({ children }: { children: ReactNode }) => {
         addTrashedVideo,
         removeTrashedVideo,
         preferences,
+        setPreference,
       }}
     >
       {children}
