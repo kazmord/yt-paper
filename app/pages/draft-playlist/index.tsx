@@ -3,9 +3,9 @@ import type { Route } from './+types/index.ts';
 import type { Video } from '../../../types/youtube.ts';
 import { useContext } from 'react';
 import {
-  DraftPlaylistContext,
-  type DraftPlaylistContextType,
-} from '../../contexts/draft-context.tsx';
+  PlaylistContext,
+  type PlaylistContextType,
+} from '../../contexts/playlist-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Playlist' }, { name: 'description', content: 'Welcome!' }];
@@ -13,8 +13,8 @@ export function meta({}: Route.MetaArgs) {
 
 const DraftPlaylist = () => {
   const { draftVideos, removeDraftVideo } = useContext(
-    DraftPlaylistContext
-  ) as DraftPlaylistContextType;
+    PlaylistContext
+  ) as PlaylistContextType;
 
   return (
     <div className="flex flex-col gap-4 m-4 justify-self-center h-full">

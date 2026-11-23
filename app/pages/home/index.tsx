@@ -12,9 +12,9 @@ import type { Video } from '../../../types/youtube.ts';
 import { LinkButton } from '~/components/link-button/index.tsx';
 import { pageRoutes } from '~/routes.ts';
 import {
-  DraftPlaylistContext,
-  type DraftPlaylistContextType,
-} from '../../contexts/draft-context.tsx';
+  PlaylistContext,
+  type PlaylistContextType,
+} from '../../contexts/playlist-context.tsx';
 import {
   PrefsContext,
   type PrefsContextType,
@@ -145,8 +145,8 @@ const getTotalSavingVideoCount = (
 
 const PickView = () => {
   const { draftVideos, addDraftVideo } = useContext(
-    DraftPlaylistContext
-  ) as DraftPlaylistContextType;
+    PlaylistContext
+  ) as PlaylistContextType;
   const { addTrashedVideo } = useContext(PrefsContext) as PrefsContextType;
   const pickableVideos = useRef<Video[]>([]);
 

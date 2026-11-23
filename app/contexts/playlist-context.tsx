@@ -1,24 +1,24 @@
 import { createContext, useEffect, useState, type ReactNode } from 'react';
-import { mockPlaylist } from '../../mock/test-data.ts';
 import type { Video } from '../../types/youtube.ts';
 
-export type DraftPlaylistContextType = {
+export type Playlist = {
+  videos: Video[];
+  creationTimestamp: Date;
+};
+
+export type PlaylistContextType = {
   draftVideos: Video[];
   setDraftVideos: (videos: Video[]) => void;
   addDraftVideo: (video: Video | Video[]) => void;
   removeDraftVideo: (url: string) => void;
+  //createdPlaylists: Playlist[];
+  //createPlaylist: (playlist: Playlist) => void;
 };
 
-export const DraftPlaylistContext =
-  createContext<DraftPlaylistContextType | null>(null);
+export const PlaylistContext = createContext<PlaylistContextType | null>(null);
 
-export const DraftPlaylistProvider = ({
-  children,
-}: {
-  children: ReactNode;
-}) => {
+export const PlaylistProvider = ({ children }: { children: ReactNode }) => {
   const [draftVideos, setDraftVideosInState] = useState<Video[]>([]);
-
   useEffect(() => {
     setDraftVideosInState(
       JSON.parse(window.localStorage.getItem('draftVideos') ?? '[]')
@@ -47,10 +47,10 @@ export const DraftPlaylistProvider = ({
   };
 
   return (
-    <DraftPlaylistContext
+    <PlaylistContext
       value={{ draftVideos, setDraftVideos, addDraftVideo, removeDraftVideo }}
     >
       {children}
-    </DraftPlaylistContext>
+    </PlaylistContext>
   );
 };

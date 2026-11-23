@@ -4,9 +4,9 @@ import type { Video } from '../../../types/youtube.ts';
 import type { Route } from '../home/+types/index.ts';
 import { YouTubeEmbed } from '~/components/youtube-embed/index.tsx';
 import {
-  DraftPlaylistContext,
-  type DraftPlaylistContextType,
-} from '../../contexts/draft-context.tsx';
+  PlaylistContext,
+  type PlaylistContextType,
+} from '../../contexts/playlist-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -16,9 +16,7 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const Playlists = () => {
-  const { draftVideos } = useContext(
-    DraftPlaylistContext
-  ) as DraftPlaylistContextType;
+  const { draftVideos } = useContext(PlaylistContext) as PlaylistContextType;
   const [currentWatching, setCurrentWatching] = useState<string>(
     draftVideos[0]?.url ?? ''
   );
