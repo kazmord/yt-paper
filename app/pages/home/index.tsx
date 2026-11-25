@@ -7,7 +7,11 @@ import VideoPickerCard, {
   VideoPickerCardState,
   type VideoPickerCardStatesType,
 } from '~/components/video-picker-card/index.tsx';
-import { defaultVideo, searchResultToVideoList } from './utils.js';
+import {
+  defaultVideo,
+  hasPlaylistCreatedToday,
+  searchResultToVideoList,
+} from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
 import { LinkButton } from '~/components/link-button/index.tsx';
 import { pageRoutes } from '~/routes.ts';
@@ -19,6 +23,8 @@ import {
   PrefsContext,
   type PrefsContextType,
 } from '../../contexts/prefs-context.tsx';
+import { SplashScreen } from '~/components/splash-screen/index.tsx';
+import { Link } from 'react-router';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -246,10 +252,26 @@ const Home = () => {
     console.log('searching', searchSubmission);
   };
 
+  const { createdPlaylists } = useContext(
+    PlaylistContext
+  ) as PlaylistContextType;
+
+  // TODO: Remove
+  useEffect(() => {
+    console.log(createdPlaylists);
+    console.log(hasPlaylistCreatedToday(createdPlaylists));
+  });
+
   return (
     <div className="flex flex-col justify-self-center h-full">
-      <div className="flex justify-center self-center text-3xl align-middle h-full">
-        {searchSubmission === '' ? (
+      <div className="flex justify-center self-center text-3xl content-center h-full">
+        {hasPlaylistCreatedToday(createdPlaylists) ? (
+          <SplashScreen>
+            <p>You've already created your playlist for today! Click&nbsp;</p>
+            <Link to={pageRoutes.playlists}>here</Link>
+            <p>&nbsp;to view it.</p>
+          </SplashScreen>
+        ) : searchSubmission === '' ? (
           <SearchView
             searchQuery={searchQuery}
             handleSearchChange={handleSearchChange}

@@ -7,6 +7,10 @@ import {
   PlaylistContext,
   type PlaylistContextType,
 } from '../../contexts/playlist-context.tsx';
+import { Link } from 'react-router';
+import { SplashScreen } from '~/components/splash-screen/index.tsx';
+import { pageRoutes } from '~/routes.ts';
+import { hasPlaylistCreatedToday } from '../home/utils.ts';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -16,7 +20,9 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const Playlists = () => {
-  const { draftVideos } = useContext(PlaylistContext) as PlaylistContextType;
+  const { draftVideos, createdPlaylists } = useContext(
+    PlaylistContext
+  ) as PlaylistContextType;
   const [currentWatching, setCurrentWatching] = useState<string>(
     draftVideos[0]?.url ?? ''
   );
@@ -26,22 +32,39 @@ const Playlists = () => {
 
   return (
     <div className="flex flex-row gap-4 m-4 overflow-auto h-full">
-      <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll w-[50vw] h-full">
-        {draftVideos.map((video: Video, idx: number) => {
-          return (
-            <PlaylistItem
-              video={video}
-              key={`playlist-item-${idx}`}
-              onClick={() => {
-                setCurrentWatching(video.url);
-              }}
-            />
-          );
-        })}
-      </div>
-      <div className="flex w-full">
-        <YouTubeEmbed embedId={currentWatching} />
-      </div>
+      {hasPlaylistCreatedToday(createdPlaylists) ? (
+        <>
+          <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll w-[50vw] h-full">
+            {draftVideos.map((video: Video, idx: number) => {
+              return (
+                <PlaylistItem
+                  video={video}
+                  key={`playlist-item-${idx}`}
+                  onClick={() => {
+                    setCurrentWatching(video.url);
+                  }}
+                />
+              );
+            })}
+          </div>
+          <div className="flex w-full">
+            <YouTubeEmbed embedId={currentWatching} />
+          </div>
+        </>
+      ) : (
+        <SplashScreen>
+          <p>
+            To view your playlist, you need to confirm it first. Click&nbsp;
+          </p>
+          <Link
+            className="text-blue-500 hover:text-white"
+            to={pageRoutes.draftPlaylist}
+          >
+            here
+          </Link>
+          <p>&nbsp;to review and confirm your playlist!</p>
+        </SplashScreen>
+      )}
     </div>
   );
 };

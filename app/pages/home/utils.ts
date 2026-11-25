@@ -1,7 +1,7 @@
+import type { Playlist } from '~/contexts/playlist-context.tsx';
 import ThumbnailNotFound from '../../../assets/images/thumbnail-not-found.png';
 import type {
   Thumbnails,
-  Snippet,
   Video,
   SearchAPIResponse,
   Item,
@@ -36,4 +36,18 @@ export const parseSearchVideo = (video: Item): Video => {
 
 export const searchResultToVideoList = (search: SearchAPIResponse): Video[] => {
   return search.items.map((item: Item) => parseSearchVideo(item));
+};
+
+const datesAreSameDay = (date1: Date, date2: Date) => {
+  return (
+    date1.getDate() === date2.getDate() &&
+    date1.getMonth() === date2.getMonth() &&
+    date1.getFullYear() === date2.getFullYear()
+  );
+};
+
+export const hasPlaylistCreatedToday = (playlist: Playlist[]) => {
+  return playlist.some((p: Playlist) =>
+    datesAreSameDay(p.creationTimestamp, new Date())
+  );
 };
