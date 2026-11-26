@@ -2,8 +2,8 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes';
 
 export const pageRoutes = {
   home: '/',
-  draftPlaylist: 'draft-playlist',
-  playlists: 'playlists',
+  draftPlaylist: '/draft-playlist',
+  playlists: '/playlists',
 } as const;
 
 export type PageRoutesType = (typeof pageRoutes)[keyof typeof pageRoutes];
