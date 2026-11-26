@@ -27,8 +27,8 @@ const getHighestResThumbnail = (thumbnails: Thumbnails) => {
 
 export const parseSearchVideo = (video: Item): Video => {
   return {
-    title: video.snippet.title,
-    channelTitle: video.snippet.channelTitle,
+    title: video.snippet.title, //TODO: Convert html entities to normal chars
+    channelTitle: video.snippet.channelTitle, //TODO: Convert html entities to normal chars
     thumbnailUrl: getHighestResThumbnail(video.snippet.thumbnails),
     url: video.id.videoId,
   };
@@ -46,8 +46,8 @@ const datesAreSameDay = (date1: Date, date2: Date) => {
   );
 };
 
-export const hasPlaylistCreatedToday = (playlist: Playlist[]) => {
+export const playlistCreatedToday = (playlist: Playlist[]) => {
   return playlist.some((p: Playlist) =>
-    datesAreSameDay(p.creationTimestamp, new Date())
+    datesAreSameDay(new Date(p.creationTimestamp), new Date())
   );
 };

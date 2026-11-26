@@ -54,14 +54,12 @@ export const PlaylistProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const createPlaylist = (videos: Video[]) => {
-    setCreatedPlaylistsInState([
+    const newList: Playlist[] = [
       ...createdPlaylists,
       { videos: videos, creationTimestamp: new Date() },
-    ]);
-    window.localStorage.setItem(
-      'createdPlaylists',
-      JSON.stringify(createdPlaylists)
-    );
+    ];
+    setCreatedPlaylistsInState(newList);
+    window.localStorage.setItem('createdPlaylists', JSON.stringify(newList));
   };
 
   const confirmPlaylist = () => {

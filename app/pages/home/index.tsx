@@ -9,7 +9,7 @@ import VideoPickerCard, {
 } from '~/components/video-picker-card/index.tsx';
 import {
   defaultVideo,
-  hasPlaylistCreatedToday,
+  playlistCreatedToday,
   searchResultToVideoList,
 } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
@@ -184,6 +184,7 @@ const PickView = () => {
         {cardVideos.map((video, idx) => {
           return (
             <VideoPickerCard
+              key={idx}
               video={video}
               cardIndex={idx}
               states={cardStates}
@@ -256,16 +257,10 @@ const Home = () => {
     PlaylistContext
   ) as PlaylistContextType;
 
-  // TODO: Remove
-  useEffect(() => {
-    console.log(createdPlaylists);
-    console.log(hasPlaylistCreatedToday(createdPlaylists));
-  });
-
   return (
     <div className="flex flex-col justify-self-center h-full">
       <div className="flex justify-center self-center text-3xl content-center h-full">
-        {hasPlaylistCreatedToday(createdPlaylists) ? (
+        {playlistCreatedToday(createdPlaylists) ? (
           <SplashScreen>
             <p>You've already created your playlist for today! Click&nbsp;</p>
             <Link to={pageRoutes.playlists}>here</Link>

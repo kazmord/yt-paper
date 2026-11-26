@@ -10,7 +10,7 @@ import {
 import { Link } from 'react-router';
 import { SplashScreen } from '~/components/splash-screen/index.tsx';
 import { pageRoutes } from '~/routes.ts';
-import { hasPlaylistCreatedToday } from '../home/utils.ts';
+import { playlistCreatedToday } from '../home/utils.ts';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -20,32 +20,35 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const Playlists = () => {
-  const { draftVideos, createdPlaylists } = useContext(
+  const { createdPlaylists } = useContext(
     PlaylistContext
   ) as PlaylistContextType;
-  const [currentWatching, setCurrentWatching] = useState<string>(
-    draftVideos[0]?.url ?? ''
-  );
+  const [playlistVideos, setPlaylistVideos] = useState<Video[]>([]);
+  const [currentWatching, setCurrentWatching] = useState<string>('');
+
   useEffect(() => {
-    setCurrentWatching(draftVideos[0]?.url);
+    setPlaylistVideos(createdPlaylists.at(-1)?.videos ?? []);
+    setCurrentWatching(playlistVideos[0]?.url);
   }, []);
 
   return (
     <div className="flex flex-row gap-4 m-4 overflow-auto h-full">
-      {hasPlaylistCreatedToday(createdPlaylists) ? (
+      {playlistCreatedToday(createdPlaylists) ? (
         <>
           <div className="flex flex-col gap-4 overflow-hidden overflow-y-scroll w-[50vw] h-full">
-            {draftVideos.map((video: Video, idx: number) => {
-              return (
-                <PlaylistItem
-                  video={video}
-                  key={`playlist-item-${idx}`}
-                  onClick={() => {
-                    setCurrentWatching(video.url);
-                  }}
-                />
-              );
-            })}
+            {createdPlaylists
+              .at(-1)
+              ?.videos.map((video: Video, idx: number) => {
+                return (
+                  <PlaylistItem
+                    video={video}
+                    key={`playlist-item-${idx}`}
+                    onClick={() => {
+                      setCurrentWatching(video.url);
+                    }}
+                  />
+                );
+              })}
           </div>
           <div className="flex w-full">
             <YouTubeEmbed embedId={currentWatching} />
