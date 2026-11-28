@@ -1,13 +1,13 @@
 import PlaylistItemRemovable from '~/components/playlist-item-removable/index.tsx';
 import type { Route } from './+types/index.ts';
 import type { Video } from '../../../types/youtube.ts';
-import { useContext, useState } from 'react';
+import { useCallback, useContext, useState } from 'react';
 import {
   PlaylistContext,
   type PlaylistContextType,
 } from '../../contexts/playlist-context.tsx';
 import { playlistCreatedToday } from '../home/utils.ts';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { SplashScreen } from '~/components/splash-screen/index.tsx';
 import { pageRoutes } from '~/routes.ts';
 import { Modal } from '~/components/modal/index.tsx';
@@ -16,6 +16,7 @@ import {
   type PrefsContextType,
 } from '~/contexts/prefs-context.tsx';
 import { LinkButton } from '~/components/link-button/index.tsx';
+import { Button } from '~/components/button/index.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Playlist' }, { name: 'description', content: 'Welcome!' }];
@@ -47,8 +48,21 @@ const DraftPlaylist = () => {
   const { draftVideos, removeDraftVideo, createdPlaylists, confirmPlaylist } =
     useContext(PlaylistContext) as PlaylistContextType;
 
+  const { preferences } = useContext(PrefsContext) as PrefsContextType;
+
   const [incompletePlayListModalOpen, setIncompletePlayListModalOpen] =
     useState(false);
+
+  const navigate = useNavigate();
+
+  const handleConfirmPlaylistButton = useCallback(() => {
+    if (draftVideos.length < preferences.maxPlaylistSize) {
+      setIncompletePlayListModalOpen(true);
+    } else {
+      confirmPlaylist();
+      navigate(pageRoutes.playlists);
+    }
+  }, [draftVideos, preferences]);
 
   return (
     <div className="flex flex-col gap-4 m-4 text-3xl justify-self-center h-full">
@@ -78,6 +92,13 @@ const DraftPlaylist = () => {
             })
           ) : (
             <p className="self-center">No videos yet!</p>
+          )}
+          {draftVideos.length && (
+            <div className="fixed bottom-8 right-8">
+              <Button onClick={() => handleConfirmPlaylistButton()}>
+                Confirm playlist
+              </Button>
+            </div>
           )}
         </div>
       )}
