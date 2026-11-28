@@ -7,18 +7,24 @@ import VideoPickerCard, {
   VideoPickerCardState,
   type VideoPickerCardStatesType,
 } from '~/components/video-picker-card/index.tsx';
-import { defaultVideo, searchResultToVideoList } from './utils.js';
+import {
+  defaultVideo,
+  playlistCreatedToday,
+  searchResultToVideoList,
+} from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
 import { LinkButton } from '~/components/link-button/index.tsx';
 import { pageRoutes } from '~/routes.ts';
 import {
-  DraftPlaylistContext,
-  type DraftPlaylistContextType,
-} from '../../contexts/draft-context.tsx';
+  PlaylistContext,
+  type PlaylistContextType,
+} from '../../contexts/playlist-context.tsx';
 import {
   PrefsContext,
   type PrefsContextType,
 } from '../../contexts/prefs-context.tsx';
+import { SplashScreen } from '~/components/splash-screen/index.tsx';
+import { Link } from 'react-router';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -145,8 +151,8 @@ const getTotalSavingVideoCount = (
 
 const PickView = () => {
   const { draftVideos, addDraftVideo } = useContext(
-    DraftPlaylistContext
-  ) as DraftPlaylistContextType;
+    PlaylistContext
+  ) as PlaylistContextType;
   const { addTrashedVideo } = useContext(PrefsContext) as PrefsContextType;
   const pickableVideos = useRef<Video[]>([]);
 
@@ -178,6 +184,7 @@ const PickView = () => {
         {cardVideos.map((video, idx) => {
           return (
             <VideoPickerCard
+              key={idx}
               video={video}
               cardIndex={idx}
               states={cardStates}
@@ -246,10 +253,20 @@ const Home = () => {
     console.log('searching', searchSubmission);
   };
 
+  const { createdPlaylists } = useContext(
+    PlaylistContext
+  ) as PlaylistContextType;
+
   return (
     <div className="flex flex-col justify-self-center h-full">
-      <div className="flex justify-center self-center text-3xl align-middle h-full">
-        {searchSubmission === '' ? (
+      <div className="flex justify-center self-center text-3xl content-center h-full">
+        {playlistCreatedToday(createdPlaylists) ? (
+          <SplashScreen>
+            <p>You've already created your playlist for today! Click&nbsp;</p>
+            <Link to={pageRoutes.playlists}>here</Link>
+            <p>&nbsp;to view it.</p>
+          </SplashScreen>
+        ) : searchSubmission === '' ? (
           <SearchView
             searchQuery={searchQuery}
             handleSearchChange={handleSearchChange}

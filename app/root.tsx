@@ -10,8 +10,8 @@ import {
 import type { Route } from './+types/root.js';
 import './app.css';
 import Header from './header/index.js';
-import { DraftPlaylistProvider } from './contexts/draft-context.tsx';
-import { PrefsContext, PrefsProvider } from './contexts/prefs-context.tsx';
+import { PlaylistProvider } from './contexts/playlist-context.tsx';
+import { PrefsProvider } from './contexts/prefs-context.tsx';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -29,7 +29,7 @@ export const links: Route.LinksFunction = () => [
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <PrefsProvider>
-      <DraftPlaylistProvider>
+      <PlaylistProvider>
         <html
           lang="en"
           className="flex flex-col h-full"
@@ -51,7 +51,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Scripts />
           </body>
         </html>
-      </DraftPlaylistProvider>
+      </PlaylistProvider>
     </PrefsProvider>
   );
 }

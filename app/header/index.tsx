@@ -8,7 +8,7 @@ const Header = () => {
       <img className="w-20 h-auto" src={MockLogo} />
       <LinkButton to={pageRoutes.home}>Home</LinkButton>
       <LinkButton to={pageRoutes.draftPlaylist}>View draft playlist</LinkButton>
-      <LinkButton to={pageRoutes.playlists}>View playlists</LinkButton>
+      <LinkButton to={pageRoutes.playlists}>View playlist</LinkButton>
     </div>
   );
 };

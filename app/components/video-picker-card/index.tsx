@@ -113,14 +113,14 @@ const VideoPickerCard = ({
   return (
     <div className="flex-1 grow">
       <button
-        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} text-white p-4 rounded`}
+        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} w-full text-white p-4 rounded`}
         onClick={() =>
           toggleSaveState(states, cardIndex, setStates, selectable)
         }
         {...props}
       >
         <div className="flex flex-col h-full justify-start">
-          <img className="w-full aspect-16/9" src={video.thumbnailUrl}></img>
+          <img className="aspect-16/9" src={video.thumbnailUrl}></img>
           <p className="text-left font-bold line-clamp-1">
             {video.channelTitle}
           </p>
