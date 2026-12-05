@@ -2,6 +2,7 @@
 .env
 /node_modules/
 /docs/notes.md
+apikey.txt
 
 # React Router
 /.react-router/
