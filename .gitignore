@@ -2,8 +2,7 @@
 .env
 /node_modules/
 /docs/notes.md
-apikey.txt
-
+apikey.ts
 # React Router
 /.react-router/
 /build/

@@ -1,4 +1,4 @@
-const key = ''; //INSERT YOUTUBE API KEY HERE
+import key from '../../apikey.ts';
 
 export const getSearch = async (searchQuery: string) => {
   const url = `https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=50&q=${searchQuery}`;
