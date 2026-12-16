@@ -1,8 +1,7 @@
 import { Button } from '~/components/button/index.js';
 import type { Route } from './+types/index.js';
 import { TextInput } from '~/components/text-input/index.js';
-import { useContext, useEffect, useRef, useState } from 'react';
-import MockData from '../../../mock/mock-search.json' with { type: 'json' };
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import VideoPickerCard, {
   VideoPickerCardState,
   type VideoPickerCardStatesType,
@@ -25,6 +24,10 @@ import {
 } from '../../contexts/prefs-context.tsx';
 import { SplashScreen } from '~/components/splash-screen/index.tsx';
 import { Link } from 'react-router';
+import {
+  SearchContext,
+  type SearchContextType,
+} from '~/contexts/search-context.tsx';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -119,26 +122,6 @@ const handleSelections = (
   );
 };
 
-const rerollCards = (
-  cardVideos: Video[],
-  cardStates: VideoPickerCardStatesType[],
-  setCardVideos: React.Dispatch<React.SetStateAction<Video[]>>,
-  setCardStates: React.Dispatch<
-    React.SetStateAction<VideoPickerCardStatesType[]>
-  >,
-  pickableVideos: Video[],
-  addSavedVideo: (video: Video | Video[]) => void,
-  addTrashedVideo: (video: Video | Video[]) => void
-) => {
-  handleSelections(cardVideos, cardStates, addSavedVideo, addTrashedVideo);
-  randomDisplayVideos(
-    pickableVideos,
-    cardVideos.length,
-    setCardVideos,
-    setCardStates
-  );
-};
-
 const getTotalSavingVideoCount = (
   savedVideos: Video[],
   cardStates: VideoPickerCardStatesType[]
@@ -153,6 +136,10 @@ const PickView = () => {
   const { draftVideos, addDraftVideo } = useContext(
     PlaylistContext
   ) as PlaylistContextType;
+
+  const { pickableSearchResults, setPickableSearchResults } = useContext(
+    SearchContext
+  ) as SearchContextType;
   const { addTrashedVideo } = useContext(PrefsContext) as PrefsContextType;
   const pickableVideos = useRef<Video[]>([]);
 
@@ -164,8 +151,19 @@ const PickView = () => {
   );
   const [totalSavingVideoCount, setTotalSavingVideoCount] = useState(0);
 
+  const rerollCards = useCallback(() => {
+    setPickableSearchResults(pickableVideos.current);
+    handleSelections(cardVideos, cardStates, addDraftVideo, addTrashedVideo);
+    randomDisplayVideos(
+      pickableVideos.current,
+      cardVideos.length,
+      setCardVideos,
+      setCardStates
+    );
+  }, []);
+
   useEffect(() => {
-    pickableVideos.current = searchResultToVideoList(MockData); // test for mock only. TODO: replace with actual search result
+    pickableVideos.current = pickableSearchResults;
     randomDisplayVideos(
       pickableVideos.current,
       cardVideos.length,
@@ -199,35 +197,11 @@ const PickView = () => {
       </div>
       <div className="flex justify-end my-4">
         {totalSavingVideoCount < 10 ? (
-          <Button
-            onClick={() =>
-              rerollCards(
-                cardVideos,
-                cardStates,
-                setCardVideos,
-                setCardStates,
-                pickableVideos.current,
-                addDraftVideo,
-                addTrashedVideo
-              )
-            }
-          >
-            Reroll
-          </Button>
+          <Button onClick={() => rerollCards()}>Show next</Button>
         ) : (
           <LinkButton
             to={pageRoutes.draftPlaylist}
-            onClick={() =>
-              rerollCards(
-                cardVideos,
-                cardStates,
-                setCardVideos,
-                setCardStates,
-                pickableVideos.current,
-                addDraftVideo,
-                addTrashedVideo
-              )
-            }
+            onClick={() => rerollCards()}
           >
             Save and complete
           </LinkButton>
@@ -243,12 +217,15 @@ const Home = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchSubmission, setSearchSubmission] = useState('');
 
+  const { youtubeSearch } = useContext(SearchContext) as SearchContextType;
+
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
     console.log('query is now', searchQuery);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    await youtubeSearch(searchQuery);
     setSearchSubmission(searchQuery);
     console.log('searching', searchSubmission);
   };
