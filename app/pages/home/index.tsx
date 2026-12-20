@@ -6,11 +6,7 @@ import VideoPickerCard, {
   VideoPickerCardState,
   type VideoPickerCardStatesType,
 } from '~/components/video-picker-card/index.tsx';
-import {
-  defaultVideo,
-  playlistCreatedToday,
-  searchResultToVideoList,
-} from './utils.js';
+import { defaultVideo, playlistCreatedToday } from './utils.js';
 import type { Video } from '../../../types/youtube.ts';
 import { LinkButton } from '~/components/link-button/index.tsx';
 import { pageRoutes } from '~/routes.ts';
@@ -28,6 +24,7 @@ import {
   SearchContext,
   type SearchContextType,
 } from '~/contexts/search-context.tsx';
+import { ToastContainer, toast } from 'react-toastify';
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: 'Home' }, { name: 'description', content: 'Welcome!' }];
@@ -35,6 +32,7 @@ export function meta({}: Route.MetaArgs) {
 
 interface SearchBarProps {
   searchQuery: string;
+  searchLoading: boolean;
   handleSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleSubmit: () => void;
 }
@@ -54,25 +52,31 @@ const SearchBar = ({ ...props }) => {
 
 const SearchView = ({
   searchQuery,
+  searchLoading,
   handleSearchChange,
   handleSubmit,
 }: SearchBarProps) => {
   return (
     <div className="flex flex-col">
       <div className="h-full"></div>
-      <div key="search" className="flex justify-center align-middle gap-4">
-        <SearchBar
-          key="bar"
-          handleSearchChange={handleSearchChange}
-          handleKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-            if (e.key === 'Enter') {
-              handleSubmit();
-            }
-          }}
-          searchQuery={searchQuery}
-        ></SearchBar>
-        <Button onClick={() => handleSubmit()}>Submit</Button>
-      </div>
+      {searchLoading ? (
+        <p>Loading...</p>
+      ) : (
+        <div key="search" className="flex justify-center align-middle gap-4">
+          <SearchBar
+            key="bar"
+            handleSearchChange={handleSearchChange}
+            handleKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+              if (e.key === 'Enter') {
+                handleSubmit();
+              }
+            }}
+            searchQuery={searchQuery}
+          ></SearchBar>
+          <Button onClick={() => handleSubmit()}>Submit</Button>
+        </div>
+      )}
+
       <div className="h-full"></div>
     </div>
   );
@@ -152,6 +156,7 @@ const PickView = () => {
   const [totalSavingVideoCount, setTotalSavingVideoCount] = useState(0);
 
   const rerollCards = useCallback(() => {
+    console.log('rerolling.', pickableSearchResults);
     setPickableSearchResults(pickableVideos.current);
     handleSelections(cardVideos, cardStates, addDraftVideo, addTrashedVideo);
     randomDisplayVideos(
@@ -160,10 +165,21 @@ const PickView = () => {
       setCardVideos,
       setCardStates
     );
-  }, []);
+  }, [
+    setPickableSearchResults,
+    pickableVideos.current,
+    handleSelections,
+    cardVideos,
+    cardStates,
+    addDraftVideo,
+    addTrashedVideo,
+    randomDisplayVideos,
+    setCardVideos,
+    setCardStates,
+  ]);
 
   useEffect(() => {
-    pickableVideos.current = pickableSearchResults;
+    pickableVideos.current = [...pickableSearchResults];
     randomDisplayVideos(
       pickableVideos.current,
       cardVideos.length,
@@ -215,9 +231,14 @@ const PickView = () => {
 
 const Home = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchSubmission, setSearchSubmission] = useState('');
 
-  const { youtubeSearch } = useContext(SearchContext) as SearchContextType;
+  const { pickableSearchResults, youtubeSearch, searchLoading } = useContext(
+    SearchContext
+  ) as SearchContextType;
+
+  const { createdPlaylists } = useContext(
+    PlaylistContext
+  ) as PlaylistContextType;
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
@@ -225,27 +246,27 @@ const Home = () => {
   };
 
   const handleSubmit = async () => {
-    await youtubeSearch(searchQuery);
-    setSearchSubmission(searchQuery);
-    console.log('searching', searchSubmission);
+    try {
+      await youtubeSearch(searchQuery);
+    } catch (error: any) {
+      toast('An error occurred.', { type: 'error' });
+    }
   };
-
-  const { createdPlaylists } = useContext(
-    PlaylistContext
-  ) as PlaylistContextType;
 
   return (
     <div className="flex flex-col justify-self-center h-full">
       <div className="flex justify-center self-center text-3xl content-center h-full">
+        <ToastContainer />
         {playlistCreatedToday(createdPlaylists) ? (
           <SplashScreen>
             <p>You've already created your playlist for today! Click&nbsp;</p>
             <Link to={pageRoutes.playlists}>here</Link>
             <p>&nbsp;to view it.</p>
           </SplashScreen>
-        ) : searchSubmission === '' ? (
+        ) : pickableSearchResults?.length === 0 ? (
           <SearchView
             searchQuery={searchQuery}
+            searchLoading={searchLoading}
             handleSearchChange={handleSearchChange}
             handleSubmit={handleSubmit}
           />
