@@ -6,6 +6,7 @@ import type {
   SearchAPIResponse,
   Item,
 } from '../../../types/youtube.js';
+import { decode } from 'html-entities';
 
 export const defaultVideo: Video = {
   title: '',
@@ -27,8 +28,8 @@ const getHighestResThumbnail = (thumbnails: Thumbnails) => {
 
 export const parseSearchVideo = (video: Item): Video => {
   return {
-    title: video.snippet.title, //TODO: Convert html entities to normal chars
-    channelTitle: video.snippet.channelTitle, //TODO: Convert html entities to normal chars
+    title: decode(video.snippet.title),
+    channelTitle: decode(video.snippet.channelTitle),
     thumbnailUrl: getHighestResThumbnail(video.snippet.thumbnails),
     url: video.id.videoId,
   };

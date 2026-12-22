@@ -13,6 +13,7 @@
     "@react-router/serve": "^8.5.0",
     "google-auth-library": "^11.3.4",
     "googleapis": "^190.0.0",
+    "html-entities": "^2.6.1",
     "isbot": "^5.1.36",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
