@@ -1,5 +1,6 @@
 import { useEffect, type Dispatch, type SetStateAction } from 'react';
 import type { Video } from '../../../types/youtube.ts';
+import ThumbnailNotFound from '../../../assets/images/thumbnail-not-found.png';
 
 export const VideoPickerCardState = {
   NORMAL: 'Normal',
@@ -81,6 +82,20 @@ const toggleTrashState = (
   }
 };
 
+const NoVideoFoundCard = () => {
+  return (
+    <div
+      className={`w-full text-white p-4 rounded ${stateStyles[VideoPickerCardState.UNSELECTABLE].background}`}
+    >
+      <div className="flex flex-col h-full justify-start">
+        <img className="aspect-video" src={ThumbnailNotFound}></img>
+        <p className="text-left font-bold line-clamp-1">&nbsp;</p>
+        <p className="text-left line-clamp-3 h-[3lh]">No Video</p>
+      </div>
+    </div>
+  );
+};
+
 const VideoPickerCard = ({
   video,
   cardIndex,
@@ -112,29 +127,35 @@ const VideoPickerCard = ({
 
   return (
     <div className="flex-1 grow">
-      <button
-        className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} w-full text-white p-4 rounded`}
-        onClick={() =>
-          toggleSaveState(states, cardIndex, setStates, selectable)
-        }
-        {...props}
-      >
-        <div className="flex flex-col h-full justify-start">
-          <img className="aspect-16/9" src={video.thumbnailUrl}></img>
-          <p className="text-left font-bold line-clamp-1">
-            {video.channelTitle}
-          </p>
-          <p className="text-left line-clamp-3 h-[3lh]">{video.title}</p>
-        </div>
-      </button>
-      <button
-        onClick={() => {
-          toggleTrashState(states, cardIndex, setStates, selectable);
-        }}
-        className="flex bg-red-800 justify-self-start p-2 rounded my-2"
-      >
-        Trash
-      </button>
+      {video.url === 'NOVIDEOFOUND' ? (
+        <NoVideoFoundCard />
+      ) : (
+        <>
+          <button
+            className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} w-full text-white p-4 rounded`}
+            onClick={() =>
+              toggleSaveState(states, cardIndex, setStates, selectable)
+            }
+            {...props}
+          >
+            <div className="flex flex-col h-full justify-start">
+              <img className="aspect-video" src={video.thumbnailUrl}></img>
+              <p className="text-left font-bold line-clamp-1">
+                {video.channelTitle}
+              </p>
+              <p className="text-left line-clamp-3 h-[3lh]">{video.title}</p>
+            </div>
+          </button>
+          <button
+            onClick={() => {
+              toggleTrashState(states, cardIndex, setStates, selectable);
+            }}
+            className="flex bg-red-800 justify-self-start p-2 rounded my-2"
+          >
+            Trash
+          </button>
+        </>
+      )}
     </div>
   );
 };
