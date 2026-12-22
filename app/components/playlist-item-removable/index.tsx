@@ -12,7 +12,7 @@ const PlaylistItemRemovable = ({ video, removeVideo }: PlaylistItemType) => {
 
   return (
     <div className="flex flex-row max-h-[20vh] gap-4 border grow p-2 justify-start">
-      <img className="h-full aspect-16/9" src={video.thumbnailUrl}></img>
+      <img className="h-full aspect-video" src={video.thumbnailUrl}></img>
       <div className="grow">
         <p>{video.channelTitle}</p>
         <p>{video.title}</p>
@@ -25,7 +25,7 @@ const PlaylistItemRemovable = ({ video, removeVideo }: PlaylistItemType) => {
               removeVideo(video.url);
             }}
           >
-            oh fr?
+            Are you sure?
           </Button>
         ) : (
           <Button onClick={() => setConfirmingRemove(true)}>Remove</Button>
