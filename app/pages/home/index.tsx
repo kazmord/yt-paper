@@ -208,9 +208,6 @@ const PickView = () => {
           );
         })}
       </div>
-      <div>
-        <p>{totalSavingVideoCount}</p>
-      </div>
       <div className="flex justify-end my-4">
         {totalSavingVideoCount < 10 ? (
           <Button onClick={() => rerollCards()}>Show next</Button>
