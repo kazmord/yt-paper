@@ -91,7 +91,16 @@ const DraftPlaylist = () => {
               );
             })
           ) : (
-            <p className="self-center">No videos yet!</p>
+            <SplashScreen>
+              <p>No videos yet! Click&nbsp;</p>
+              <Link
+                className="text-blue-500 hover:text-white"
+                to={pageRoutes.home}
+              >
+                here
+              </Link>
+              <p>&nbsp;to get your playlist started.</p>
+            </SplashScreen>
           )}
           {draftVideos.length > 0 && (
             <div className="flex justify-end sticky mb-4 bottom-0">
