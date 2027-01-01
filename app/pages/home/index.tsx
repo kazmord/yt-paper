@@ -104,7 +104,6 @@ const randomDisplayVideos = (
     Array.from({ length: cardVideosLength }, () => randomDisplayVideo(list))
   );
   setCardStates(new Array(cardVideosLength).fill(VideoPickerCardState.NORMAL));
-  console.log('picked!');
 };
 
 const handleSelections = (
@@ -156,7 +155,6 @@ const PickView = () => {
   const [totalSavingVideoCount, setTotalSavingVideoCount] = useState(0);
 
   const rerollCards = useCallback(() => {
-    console.log('rerolling.', pickableSearchResults);
     setPickableSearchResults(pickableVideos.current);
     handleSelections(cardVideos, cardStates, addDraftVideo, addTrashedVideo);
     randomDisplayVideos(
@@ -239,7 +237,6 @@ const Home = () => {
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
-    console.log('query is now', searchQuery);
   };
 
   const handleSubmit = async () => {

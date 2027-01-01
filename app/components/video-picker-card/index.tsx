@@ -82,9 +82,10 @@ const toggleTrashState = (
   }
 };
 
-const NoVideoFoundCard = () => {
+const NoVideoFoundCard = ({ cardIndex }: { cardIndex: number }) => {
   return (
     <div
+      id={`video-picker-card-no-video-${cardIndex}`}
       className={`w-full text-white p-4 rounded ${stateStyles[VideoPickerCardState.UNSELECTABLE].background}`}
     >
       <div className="flex flex-col h-full justify-start">
@@ -128,10 +129,11 @@ const VideoPickerCard = ({
   return (
     <div className="flex-1 grow">
       {video.url === 'NOVIDEOFOUND' ? (
-        <NoVideoFoundCard />
+        <NoVideoFoundCard cardIndex={cardIndex} />
       ) : (
-        <>
+        <div id={`video-picker-card-${cardIndex}`}>
           <button
+            id={`video-picker-card-main-${cardIndex}`}
             className={`${stateStyles[state]?.background ?? 'bg-blue-500'} ${stateStyles[state]?.hoverBg ?? 'hover:bg-blue-700'} ${state === VideoPickerCardState.UNSELECTABLE ? 'saturate-30 contrast-80' : ''} w-full text-white p-4 rounded`}
             onClick={() =>
               toggleSaveState(states, cardIndex, setStates, selectable)
@@ -147,6 +149,7 @@ const VideoPickerCard = ({
             </div>
           </button>
           <button
+            id={`video-picker-card-trash-${cardIndex}`}
             onClick={() => {
               toggleTrashState(states, cardIndex, setStates, selectable);
             }}
@@ -154,7 +157,7 @@ const VideoPickerCard = ({
           >
             Trash
           </button>
-        </>
+        </div>
       )}
     </div>
   );
